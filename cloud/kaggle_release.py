@@ -82,13 +82,16 @@ def main():
         results[size] = {"sanity": checks}
 
         # publish (private at first)
-        try:
+        if cfg.get("kaggle_upload", True):
+          try:
             import kagglehub
             kagglehub.model_upload(f"{KG_USER}/vyaparparse-{size.lower()}/transformers/default", out,
                                    license_name="Apache 2.0", version_notes="VyaparParse v2 (merged LoRA)")
             results[size]["kaggle"] = "ok"
-        except Exception as e:  # noqa: BLE001
+          except Exception as e:  # noqa: BLE001
             results[size]["kaggle"] = f"error: {str(e)[:300]}"
+        if not hf_token:
+            results[size]["hf"] = "skipped: no HF_TOKEN secret (start this run from the Kaggle website, not the API)"
         if hf_token:
             try:
                 from huggingface_hub import HfApi
