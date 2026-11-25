@@ -28,12 +28,23 @@ def nums(text):
 def main():
     src_path, out_path = sys.argv[1], sys.argv[2]
     rows = [json.loads(l) for l in open(src_path)]
-    src = {r["translation_join_id"]: r for r in rows if r["target_language_code"] == "original"}
+    def is_orig(r):
+        return r.get("target_language_code") in (None, "", "original")
+
+    if "translation_join_id" in rows[0]:  # older export format
+        src = {r["translation_join_id"]: r for r in rows if is_orig(r)}
+        key = lambda r: r["translation_join_id"]  # noqa: E731
+    else:  # newer format: translations point at their source via parent_uuid
+        src = {r["uuid"]: r for r in rows if is_orig(r)}
+        key = lambda r: r.get("parent_uuid")  # noqa: E731
     kept, why = [], Counter()
     for r in rows:
-        if r["target_language_code"] == "original":
+        if is_orig(r):
             continue
-        s = src[r["translation_join_id"]]
+        s = src.get(key(r))
+        if s is None:
+            why["no source row"] += 1
+            continue
         if WORD_QTY.search(s["original_prompt"]):
             why["source has word quantities"] += 1
             continue
