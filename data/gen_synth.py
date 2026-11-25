@@ -65,7 +65,7 @@ ALIASES = {
     "matchbox": ["machis", "matchbox", "maachis", "माचिस", "agarpetti nahi machis"],
     "candle": ["mombatti", "candle", "मोमबत्ती", "candles"],
     "cold_drink_2l": ["2 litre cold drink", "cold drink 2 litre wali", "2L coke", "thums up 2 litre", "2 ltr pepsi"],
-    "water_bottle_1l": ["paani ki bottle", "water bottle", "bisleri", "1 litre paani", "पानी की बोतल"],
+    "water_bottle_1l": ["paani ki bottle", "water bottle", "bisleri", "paani ki botal", "पानी की बोतल"],
 }
 # 'agarpetti nahi machis' is awkward; drop it
 ALIASES["matchbox"].remove("agarpetti nahi machis")
@@ -153,6 +153,8 @@ def render_item(sku, qty, rng):
     alias = rng.choice(ALIASES[sku])
     unit = CATALOG[sku][1]
     if qty is None:
+        if any(ch.isdigit() for ch in alias):  # e.g. "2L coke": only an unquantified mention is unambiguous
+            return f"{alias} bhi"
         return rng.choice(NULL_QTY_PHRASES).format(a=alias, m=rng.choice([10, 20, 30, 50, 100]))
     if unit in ("kg", "l"):
         qs = render_mass(qty, unit, rng)
