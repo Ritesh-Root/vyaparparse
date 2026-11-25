@@ -6,8 +6,10 @@ requires-python = ">=3.12"
 dependencies = [
     "adaption>=0.7.0",
     "jsonschema>=4.26.0",
+    "kaggle>=2.2.5",
     "mlx-lm>=0.32.2",
     "safetensors>=0.8.0",
+    "six>=1.17.0",
     "zstandard>=0.25.0",
 ]
 

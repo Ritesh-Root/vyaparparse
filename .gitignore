@@ -6,3 +6,4 @@ checkpoints/
 .env
 data/raw/
 data/synth/
+build/
