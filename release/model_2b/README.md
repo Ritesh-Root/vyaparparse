@@ -71,9 +71,10 @@ model = AutoModelForImageTextToText.from_pretrained(repo, torch_dtype=torch.bflo
 
 msg = "bhaiya dhai kilo aata, paav kilo jeera aur 10 rupay ka dhaniya bhej do, udhaar likh lena"
 chat = [{"role": "user", "content": build_prompt(msg)}]
-ids = tok.apply_chat_template(chat, add_generation_prompt=True, enable_thinking=False, return_tensors="pt").to(model.device)
-out = model.generate(ids, max_new_tokens=300, do_sample=False)
-print(json.loads(tok.decode(out[0, ids.shape[1]:], skip_special_tokens=True)))
+inputs = tok.apply_chat_template(chat, add_generation_prompt=True, enable_thinking=False,
+                                 return_dict=True, return_tensors="pt").to(model.device)
+out = model.generate(**inputs, max_new_tokens=300, do_sample=False)
+print(json.loads(tok.decode(out[0, inputs["input_ids"].shape[1]:], skip_special_tokens=True)))
 # {"action": "new_order", "items": [{"sku": "atta", "qty": 2.5}, {"sku": "jeera", "qty": 0.25}, {"sku": "coriander", "qty": null}],
 #  "unmatched": [], "customer_name": null, "fulfilment": "home", "when": null, "payment": "udhaar"}
 ```

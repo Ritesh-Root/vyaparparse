@@ -72,10 +72,10 @@ def main():
         m = AutoModelForImageTextToText.from_pretrained(out, torch_dtype=torch.float16, device_map="auto")
         checks = {}
         for msg in cfg["sanity_messages"]:
-            ids = tok.apply_chat_template([{"role": "user", "content": build_prompt(msg)}], add_generation_prompt=True,
-                                          enable_thinking=False, return_tensors="pt").to(m.device)
-            g = m.generate(ids, max_new_tokens=300, do_sample=False)
-            checks[msg] = tok.decode(g[0, ids.shape[1]:], skip_special_tokens=True)
+            inputs = tok.apply_chat_template([{"role": "user", "content": build_prompt(msg)}], add_generation_prompt=True,
+                                             enable_thinking=False, return_dict=True, return_tensors="pt").to(m.device)
+            g = m.generate(**inputs, max_new_tokens=300, do_sample=False)
+            checks[msg] = tok.decode(g[0, inputs["input_ids"].shape[1]:], skip_special_tokens=True)
             print(size, "|", msg, "->", checks[msg], flush=True)
         del m
         torch.cuda.empty_cache()
