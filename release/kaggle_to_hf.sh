@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# Fallback publisher: download the merged models from Kaggle Models and push them to Hugging Face (private).
+# Network transfer only, no local compute. Deletes each local copy after a verified upload.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+for SIZE in 2B 4B; do
+  s=$(echo $SIZE | tr A-Z a-z)
+  D=build/hf_release/VyaparParse-$SIZE
+  rm -rf "$D" && mkdir -p "$D"
+  echo "== $SIZE: downloading from Kaggle Models"
+  uv run --env-file .env kaggle models instances versions download "ritesh2006/vyaparparse-$s/transformers/default/1" -p "$D" --untar -q
+  find "$D" -name '*.tar.gz' -exec tar xzf {} -C "$D" \; -delete 2>/dev/null || true
+  cp "release/model_$s/README.md" "release/model_$s/vyaparparse_prompt.py" "$D/"
+  ls -la "$D"
+  echo "== $SIZE: uploading to Hugging Face"
+  uv run --env-file .env python - "$SIZE" "$D" <<'EOF'
+import sys
+from pathlib import Path
+from huggingface_hub import HfApi
+size, d = sys.argv[1], sys.argv[2]
+api = HfApi(); repo = f"Ritesist/VyaparParse-{size}"
+api.create_repo(repo, private=True, exist_ok=True)
+api.upload_large_folder(repo_id=repo, repo_type="model", folder_path=d, ignore_patterns=[".cache/**"])
+local = {p.name: p.stat().st_size for p in Path(d).iterdir() if p.is_file()}
+info = api.model_info(repo, files_metadata=True)
+remote = {s.rfilename: s.size for s in info.siblings}
+missing = [f for f, sz in local.items() if remote.get(f) != sz]
+print(repo, "files:", len(remote), "missing/mismatched:", missing)
+assert not missing
+EOF
+  rm -rf "$D"
+  echo "== $SIZE: done"
+done
