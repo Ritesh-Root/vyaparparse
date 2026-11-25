@@ -1,0 +1,178 @@
+{
+  "atta": {
+    "description": "wheat flour",
+    "unit": "kg"
+  },
+  "maida": {
+    "description": "refined flour",
+    "unit": "kg"
+  },
+  "suji": {
+    "description": "semolina",
+    "unit": "kg"
+  },
+  "besan": {
+    "description": "gram flour",
+    "unit": "kg"
+  },
+  "poha": {
+    "description": "flattened rice",
+    "unit": "kg"
+  },
+  "rice_regular": {
+    "description": "rice, regular",
+    "unit": "kg"
+  },
+  "rice_basmati": {
+    "description": "rice, basmati",
+    "unit": "kg"
+  },
+  "sugar": {
+    "description": "sugar",
+    "unit": "kg"
+  },
+  "salt": {
+    "description": "salt",
+    "unit": "kg"
+  },
+  "toor_dal": {
+    "description": "pigeon pea lentils",
+    "unit": "kg"
+  },
+  "moong_dal": {
+    "description": "green gram lentils",
+    "unit": "kg"
+  },
+  "chana_dal": {
+    "description": "split chickpea lentils",
+    "unit": "kg"
+  },
+  "masoor_dal": {
+    "description": "red lentils",
+    "unit": "kg"
+  },
+  "tea": {
+    "description": "tea leaves",
+    "unit": "kg"
+  },
+  "jeera": {
+    "description": "cumin seeds",
+    "unit": "kg"
+  },
+  "haldi": {
+    "description": "turmeric powder",
+    "unit": "kg"
+  },
+  "mirch_powder": {
+    "description": "red chilli powder",
+    "unit": "kg"
+  },
+  "mustard_oil": {
+    "description": "mustard oil",
+    "unit": "l"
+  },
+  "sunflower_oil": {
+    "description": "sunflower / refined oil",
+    "unit": "l"
+  },
+  "ghee": {
+    "description": "ghee",
+    "unit": "kg"
+  },
+  "milk": {
+    "description": "milk",
+    "unit": "l"
+  },
+  "curd": {
+    "description": "curd",
+    "unit": "kg"
+  },
+  "paneer": {
+    "description": "paneer",
+    "unit": "kg"
+  },
+  "bread": {
+    "description": "bread loaf",
+    "unit": "pcs"
+  },
+  "eggs": {
+    "description": "eggs",
+    "unit": "pcs"
+  },
+  "maggi": {
+    "description": "instant noodles",
+    "unit": "packet"
+  },
+  "biscuit_parle_g": {
+    "description": "Parle-G biscuits",
+    "unit": "packet"
+  },
+  "onion": {
+    "description": "onion",
+    "unit": "kg"
+  },
+  "potato": {
+    "description": "potato",
+    "unit": "kg"
+  },
+  "tomato": {
+    "description": "tomato",
+    "unit": "kg"
+  },
+  "garlic": {
+    "description": "garlic",
+    "unit": "kg"
+  },
+  "ginger": {
+    "description": "ginger",
+    "unit": "kg"
+  },
+  "green_chilli": {
+    "description": "green chilli",
+    "unit": "kg"
+  },
+  "coriander": {
+    "description": "coriander leaves",
+    "unit": "bunch"
+  },
+  "lemon": {
+    "description": "lemon",
+    "unit": "pcs"
+  },
+  "banana": {
+    "description": "banana",
+    "unit": "pcs"
+  },
+  "soap_bath": {
+    "description": "bathing soap bar",
+    "unit": "pcs"
+  },
+  "dishwash_bar": {
+    "description": "dishwash bar",
+    "unit": "pcs"
+  },
+  "detergent_powder": {
+    "description": "detergent powder",
+    "unit": "kg"
+  },
+  "toothpaste": {
+    "description": "toothpaste",
+    "unit": "pcs"
+  },
+  "matchbox": {
+    "description": "matchbox",
+    "unit": "pcs"
+  },
+  "candle": {
+    "description": "candle",
+    "unit": "pcs"
+  },
+  "cold_drink_2l": {
+    "description": "cold drink 2 litre bottle",
+    "unit": "pcs"
+  },
+  "water_bottle_1l": {
+    "description": "water 1 litre bottle",
+    "unit": "pcs"
+  }
+}

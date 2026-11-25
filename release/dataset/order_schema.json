@@ -1,0 +1,127 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "action",
+    "items",
+    "unmatched",
+    "customer_name",
+    "fulfilment",
+    "when",
+    "payment"
+  ],
+  "properties": {
+    "action": {
+      "enum": [
+        "new_order",
+        "add_items",
+        "remove_items",
+        "update_items",
+        "cancel_order",
+        "not_an_order"
+      ]
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "sku",
+          "qty"
+        ],
+        "properties": {
+          "sku": {
+            "enum": [
+              "atta",
+              "maida",
+              "suji",
+              "besan",
+              "poha",
+              "rice_regular",
+              "rice_basmati",
+              "sugar",
+              "salt",
+              "toor_dal",
+              "moong_dal",
+              "chana_dal",
+              "masoor_dal",
+              "tea",
+              "jeera",
+              "haldi",
+              "mirch_powder",
+              "mustard_oil",
+              "sunflower_oil",
+              "ghee",
+              "milk",
+              "curd",
+              "paneer",
+              "bread",
+              "eggs",
+              "maggi",
+              "biscuit_parle_g",
+              "onion",
+              "potato",
+              "tomato",
+              "garlic",
+              "ginger",
+              "green_chilli",
+              "coriander",
+              "lemon",
+              "banana",
+              "soap_bath",
+              "dishwash_bar",
+              "detergent_powder",
+              "toothpaste",
+              "matchbox",
+              "candle",
+              "cold_drink_2l",
+              "water_bottle_1l"
+            ]
+          },
+          "qty": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "unmatched": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "customer_name": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "fulfilment": {
+      "enum": [
+        "home",
+        "pickup",
+        null
+      ]
+    },
+    "when": {
+      "enum": [
+        "asap",
+        "today",
+        "tomorrow",
+        null
+      ]
+    },
+    "payment": {
+      "enum": [
+        "cash",
+        "upi",
+        "udhaar",
+        null
+      ]
+    }
+  }
+}
