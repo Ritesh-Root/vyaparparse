@@ -19,8 +19,14 @@ if uv run --env-file .env kaggle datasets status "$USER/vyaparparse-eval" >/dev/
 else
   uv run --env-file .env kaggle datasets create -p "$B" -r zip -q
 fi
-# wait until the new dataset version is ready
-for i in $(seq 1 60); do s=$(uv run --env-file .env kaggle datasets status "$USER/vyaparparse-eval" 2>/dev/null || true); [ "$s" = "ready" ] && break; sleep 10; done
+# wait until the new dataset version is ready AND serves this push's jobs.json (Kaggle versions propagate slowly)
+for i in $(seq 1 90); do
+  rm -rf /tmp/_vp_jobs; mkdir -p /tmp/_vp_jobs
+  uv run --env-file .env kaggle datasets download "$USER/vyaparparse-eval" -f jobs.json -p /tmp/_vp_jobs -q --force >/dev/null 2>&1 || true
+  (cd /tmp/_vp_jobs && unzip -o -q jobs.json.zip 2>/dev/null || true)
+  if [ -f /tmp/_vp_jobs/jobs.json ] && [ "$(cat /tmp/_vp_jobs/jobs.json)" = "$JOBS" ]; then echo "dataset version live"; break; fi
+  sleep 20
+done
 cp cloud/kaggle_eval.py "$K/"
 cat > "$K/kernel-metadata.json" <<EOF
 {"id": "$USER/vyaparparse-eval-run", "title": "vyaparparse-eval-run", "code_file": "kaggle_eval.py", "language": "python",
