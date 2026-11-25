@@ -81,8 +81,19 @@ KG_WORDS = ["kg", "kilo", "kilo", "kgs", "kg", "किलो"]
 L_WORDS = ["litre", "ltr", "l", "liter", "लीटर"]
 
 
+REGIONAL_NUM = {
+    1: ["oru", "ekta", "okati", "ek"], 2: ["rendu", "duto", "don", "be", "do"], 3: ["moonu", "tinte", "teen", "tran"],
+    4: ["naalu", "charte", "chaar", "naalugu"], 5: ["anju", "paanchta", "paach", "aidu"], 6: ["aaru", "chhoyta", "saha", "cha"],
+    10: ["pathu", "dosh", "daha", "das"],
+}
+
+
 def num_word(n, rng):
     opts = HINDI_NUM.get(n, [str(n)])
+    if n in REGIONAL_NUM and rng.random() < 0.3:
+        return rng.choice(REGIONAL_NUM[n])
+    if n == 2 and rng.random() < 0.3:  # "do" = 2, deliberately colliding with "bhej do"/"de do"
+        return "do"
     return rng.choice(opts + [str(n)])
 
 
@@ -160,9 +171,16 @@ def render_item(sku, qty, rng):
         qs = render_mass(qty, unit, rng)
     else:
         qs = render_count(qty, sku, unit, rng)
-    # special combos: 500ml x 2
-    if unit == "l" and qty == 1 and rng.random() < 0.1:
-        return rng.choice([f"500ml {alias} x 2", f"{alias} 2 packet aadha aadha litre wale"])
+    # pack x size: total qty expressed as count x pack size
+    if unit in ("kg", "l") and rng.random() < 0.15:
+        packs = [(0.25, "250 gram" if unit == "kg" else "250 ml"), (0.5, "500 gram" if unit == "kg" else "500 ml"),
+                 (0.5, "aadha kilo" if unit == "kg" else "aadha litre"), (1, "1 kilo" if unit == "kg" else "1 litre")]
+        opts = [(size, txt) for size, txt in packs if qty / size == int(qty / size) and 2 <= qty / size <= 8]
+        if opts:
+            size, txt = rng.choice(opts)
+            n = int(qty / size)
+            return rng.choice([f"{num_word(n, rng)} packet {alias} {txt} wale", f"{txt} {alias} x {n}", f"{n} x {txt} {alias}",
+                               f"{alias} {n} packet ({txt})", f"{num_word(n, rng)} packet {txt} wala {alias}"])
     return rng.choice([f"{qs} {alias}", f"{alias} {qs}", f"{alias} - {qs}", f"{qs} {alias}"])
 
 
@@ -171,9 +189,10 @@ GREET = ["", "", "", "bhaiya ", "bhaiya ", "bhai ", "namaste ", "hello ", "hi ",
 JOIN = [", ", ", ", " aur ", " aur ", " n ", " + ", "\n", " , ", " and ", " और ", " ani ", " aar "]
 FULFIL = {
     "home": ["bhej dena", "bhej do", "bhejna", "ghar pe bhej do", "deliver kar dena", "send kar do", "please deliver",
-             "bhijwa dena", "pathva", "mokaljo", "भेज दो", "ghar bhej dena"],
+             "bhijwa dena", "pathva", "mokaljo", "भेज दो", "ghar bhej dena", "bhijwa do", "ghar pe de jana",
+             "ghar pe pahucha dena", "bhejna"],
     "pickup": ["aake le jaunga", "main le jaungi", "pickup karunga", "will collect", "nikal ke rakhna, aa raha hu",
-               "pack karke rakh do le lunga", "aake leti hu"],
+               "pack karke rakh do le lunga", "aake leti hu", "aa kar le lunga", "khud aaunga lene"],
 }
 WHEN = {
     "asap": ["jaldi", "abhi", "urgent", "turant", "jaldi please", "fatafat", "asap"],
@@ -181,9 +200,12 @@ WHEN = {
     "tomorrow": ["kal subah", "kal", "kal tak", "tomorrow morning", "kal dopahar", "कल सुबह"],
 }
 PAY = {
-    "cash": ["cash dunga", "cash on delivery", "paise cash mein", "nakad", "cash milega"],
-    "upi": ["gpay karunga", "phonepe kar dunga", "paytm se", "UPI se pay karunga", "online payment karungi", "scanner bhejo gpay karta hu"],
-    "udhaar": ["udhaar likh lo", "khate mein likh lena", "hisaab mein jod do", "baad mein dunga, likh lo", "udhaar pe"],
+    "cash": ["cash dunga", "cash on delivery", "paise cash mein", "nakad", "cash milega", "500 ka note dunga", "chutta rakhna",
+             "2000 ka note hai", "chutta de dena"],
+    "upi": ["gpay karunga", "phonepe kar dunga", "paytm se", "UPI se pay karunga", "online payment karungi", "scanner bhejo gpay karta hu", "QR bhej do",
+            "scanner pe kar dunga"],
+    "udhaar": ["udhaar likh lo", "khate mein likh lena", "hisaab mein jod do", "baad mein dunga, likh lo", "udhaar pe",
+               "khate mein likh lo", "mahine ke end mein dunga"],
 }
 NAMES = ["Ramesh", "Sunita", "Priya", "Anil", "Verma ji", "Kavita", "Rahul", "Meena aunty", "Imran", "Joseph", "Lakshmi",
          "Gupta ji", "Pooja", "Suresh", "Farah", "Deepak", "Neha", "Mohan", "Anjali", "Sharma ji", "Ritu", "Babloo"]
@@ -245,7 +267,8 @@ def gen_new_order(rng):
             unit = CATALOG[s][1]
             uw = {"kg": "kilo", "l": "litre"}.get(unit, "")
             pieces[i] = rng.choice([f"{alias} {wrong} {uw}... nahi nahi {int(q)} {uw}", f"{wrong} nahi {int(q)} {uw} {alias}",
-                                    f"{alias} {wrong} {uw} sorry {int(q)} {uw} hi"]).replace("  ", " ")
+                                    f"{alias} {wrong} {uw} sorry {int(q)} {uw} hi", f"{alias} {num_word(wrong, rng)} {uw}, nahi {num_word(int(q), rng)} {uw}",
+                                    f"{alias} {wrong} {uw} - galti se likha, {int(q)} {uw}"]).replace("  ", " ")
     for u in unmatched:
         pieces.insert(rng.randrange(len(pieces) + 1), rng.choice([f"1 {u}", f"{u}", f"2 {u}", f"{u} bhi"]))
     body = pieces[0] + "".join(rng.choice(JOIN) + p for p in pieces[1:])
@@ -266,6 +289,9 @@ ADD_FRAMES = ["order mein {x} aur add kar do", "{x} bhi daal dena", "aur haan {x
               "pehle wale order mein {x} add karo", "ek cheez bhool gaya, {x} bhi", "same order mein {x} plus kar do"]
 REMOVE_FRAMES = ["{a} mat bhejna", "{a} cancel kar do", "{a} hata do order se", "{a} nahi chahiye ab", "order se {a} nikaal do",
                  "{a} rehne do"]
+PAST_REF_UPDATE = ["kal {o} bola tha na {a}, {n} hi dena", "abhi jo order bheja usme {a} {n} kar dena",
+                   "phone pe {a} {o} bola tha, usko {n} kar do", "subah wale order mein {a} {n} kar do",
+                   "{a} {o} likhwaya tha, {n} kar dijiye", "order mein {a} {o} likha hai, {n} chahiye", "{a} {o} mangwaya tha na, {n} bhejna"]
 UPDATE_FRAMES = ["{a} {o} ki jagah {n} kar do", "{a} {o} se {n} kar do", "{a} {n} kar dena {o} nahi", "{a} ko {n} kar do",
                  "{a} {o} bola tha, {n} bhej do"]
 CANCEL = ["pura order cancel kar do", "order cancel karna hai", "aaj ka order cancel bhaiya", "rehne do, order mat bhejna",
@@ -295,8 +321,10 @@ def gen_update(rng):
     unit = CATALOG[s][1]
     o, n = rng.sample([1, 2, 3, 4, 5, 6, 10], 2)
     uw = {"kg": " kilo", "l": " litre"}.get(unit, "")
-    return (rng.choice(GREET) + rng.choice(UPDATE_FRAMES).format(a=rng.choice(ALIASES[s]), o=f"{o}{uw}", n=f"{n}{uw}"),
-            gold("update_items", [(s, n)]))
+    frames = UPDATE_FRAMES + PAST_REF_UPDATE
+    msg = rng.choice(GREET) + rng.choice(frames).format(a=rng.choice(ALIASES[s]), o=f"{num_word(o, rng)}{uw}", n=f"{num_word(n, rng)}{uw}")
+    fulfil = "home" if msg.rstrip().endswith("bhejna") else None
+    return msg, gold("update_items", [(s, n)], fulfil=fulfil)
 
 
 def gen_cancel(rng):
@@ -335,7 +363,7 @@ def main():
     a = ap.parse_args()
     rng = random.Random(a.seed)
     validator = jsonschema.Draft202012Validator(SCHEMA)
-    test_texts = [json.loads(l)["text"].lower() for l in open(ROOT / "eval/testset.jsonl")]
+    test_texts = [json.loads(l)["text"].lower() for f in ("eval/testset.jsonl", "eval/testset_v2.jsonl") for l in open(ROOT / f)]
 
     rows, seen, dropped = [], set(), 0
     fns, weights = zip(*MIX)
