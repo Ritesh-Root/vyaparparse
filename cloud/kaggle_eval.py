@@ -7,6 +7,8 @@ and writes outputs + scores to /kaggle/working/runs/.
 """
 
 import glob
+import os as _os
+_os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
 import json
 import os
 import subprocess
@@ -96,7 +98,7 @@ def main():
         model.eval()
         for ts, path in testsets.items():
             rows = [json.loads(l) for l in open(path)]
-            outs = run(model, tok, rows)
+            outs = run(model, tok, rows, bs=job.get("bs", 8))
             fp = os.path.join(OUT, f"{job['name']}_{ts}.jsonl")
             with open(fp, "w") as f:
                 for o in outs:
