@@ -9,17 +9,19 @@ import re
 import sys
 from collections import Counter
 
-# native-script digits -> ASCII
-DIGITS = {}
-for base in [0x0966, 0x09E6, 0x0A66, 0x0AE6, 0x0B66, 0x0BE6, 0x0C66, 0x0CE6, 0x0D66]:
-    for i in range(10):
-        DIGITS[chr(base + i)] = str(i)
+import unicodedata
+
+
+def _ascii_digit(ch):
+    """Any Unicode decimal digit (Devanagari २, Bengali ২, Tamil ௨, ...) -> ASCII; other chars unchanged."""
+    d = unicodedata.decimal(ch, None)
+    return str(d) if d is not None else ch
 WORD_QTY = re.compile(r"\b(paav|pav|aadha|adha|aadhi|half|quarter|sawa|dedh|dhai|dhaai|paune|darjan|dozen|tray|teen paav|"
                       r"ek|do|teen|char|paanch|chhe|saat|aath|das|barah|pandrah|bees|nahi)\b", re.I)
 
 
 def nums(text):
-    t = "".join(DIGITS.get(ch, ch) for ch in text)
+    t = "".join(_ascii_digit(ch) for ch in text)
     return Counter(re.findall(r"\d+(?:\.\d+)?", t))
 
 
