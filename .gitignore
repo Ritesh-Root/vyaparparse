@@ -4,3 +4,5 @@ eval/runs/_oracle*
 *.tgz
 checkpoints/
 .env
+data/raw/
+data/synth/
