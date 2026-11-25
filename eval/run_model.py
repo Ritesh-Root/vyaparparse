@@ -15,7 +15,7 @@ from mlx_lm.sample_utils import make_sampler
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from vyapar.spec import SYSTEM_PROMPT, user_message  # noqa: E402
+from vyapar.spec import build_prompt  # noqa: E402
 
 
 def main():
@@ -36,7 +36,7 @@ def main():
     t0 = time.time()
     with out_path.open("w") as f:
         for i, r in enumerate(rows):
-            msgs = [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": user_message(r["text"])}]
+            msgs = [{"role": "user", "content": build_prompt(r["text"])}]
             prompt = tok.apply_chat_template(msgs, add_generation_prompt=True, tokenize=False, enable_thinking=False)
             raw = generate(model, tok, prompt=prompt, max_tokens=400, sampler=sampler, verbose=False)
             f.write(json.dumps({**r, "raw": raw}, ensure_ascii=False) + "\n")

@@ -108,8 +108,9 @@ RULES:
 - Any field the message does not mention is null (or an empty list)."""
 
 
-def user_message(text: str) -> str:
-    return text
+def build_prompt(text: str) -> str:
+    """The single user turn used for BOTH training rows and evaluation (Adaption rows have no system field)."""
+    return f"{SYSTEM_PROMPT}\n\nCUSTOMER MESSAGE:\n{text}"
 
 
 def schema_json() -> str:
