@@ -18,8 +18,15 @@ print("status", r.status, "iterations", r.iterations_completed, "best_win_rate",
 print("best_hyperparams", r.best_hyperparams)
 if r.status != "succeeded" or not r.download_available:
     sys.exit(1)
-with c.autoscientist.with_streaming_response.download(rid) as resp:
-    resp.stream_to_file(f"checkpoints/{name}.tgz")
+for attempt in range(6):
+    try:
+        with c.autoscientist.with_streaming_response.download(rid, timeout=1800) as resp:
+            resp.stream_to_file(f"checkpoints/{name}.tgz")
+        break
+    except Exception as ex:
+        print("download attempt", attempt + 1, "failed:", str(ex)[:120]); time.sleep(10)
+else:
+    sys.exit("download failed")
 with open(f"checkpoints/{name}.tgz", "rb") as f, zstandard.ZstdDecompressor().stream_reader(f) as z, tarfile.open(fileobj=z, mode="r|") as t:
     t.extractall(f"checkpoints/{name}", filter="data")
 e = c.datasets.invent(dataset_prompt="balance check", domains=["corporate_business"], rows=10, estimate=True)
