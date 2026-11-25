@@ -6,10 +6,14 @@ cd "$(dirname "$0")/.."
 for SIZE in 2B 4B; do
   s=$(echo $SIZE | tr A-Z a-z)
   D=build/hf_release/VyaparParse-$SIZE
-  rm -rf "$D" && mkdir -p "$D"
-  echo "== $SIZE: downloading from Kaggle Models"
-  uv run --env-file .env kaggle models instances versions download "ritesh2006/vyaparparse-$s/transformers/default/1" -p "$D" --untar -q
-  find "$D" -name '*.tar.gz' -exec tar xzf {} -C "$D" \; -delete 2>/dev/null || true
+  if [ ! -f "$D/model.safetensors.index.json" ]; then
+    rm -rf "$D" && mkdir -p "$D"
+    echo "== $SIZE: downloading from Kaggle Models"
+    uv run --env-file .env kaggle models instances versions download "ritesh2006/vyaparparse-$s/transformers/default/1" -p "$D" --untar -q
+    find "$D" -name '*.tar.gz' -exec tar xzf {} -C "$D" \; -delete 2>/dev/null || true
+  else
+    echo "== $SIZE: reusing downloaded files"
+  fi
   cp "release/model_$s/README.md" "release/model_$s/vyaparparse_prompt.py" "$D/"
   ls -la "$D"
   echo "== $SIZE: uploading to Hugging Face"
@@ -20,7 +24,7 @@ from huggingface_hub import HfApi
 size, d = sys.argv[1], sys.argv[2]
 api = HfApi(); repo = f"Ritesist/VyaparParse-{size}"
 api.create_repo(repo, private=True, exist_ok=True)
-api.upload_large_folder(repo_id=repo, repo_type="model", folder_path=d, ignore_patterns=[".cache/**"])
+api.upload_folder(repo_id=repo, repo_type="model", folder_path=d, ignore_patterns=[".cache/**"], commit_message="VyaparParse v2 (merged LoRA)")
 local = {p.name: p.stat().st_size for p in Path(d).iterdir() if p.is_file()}
 info = api.model_info(repo, files_metadata=True)
 remote = {s.rfilename: s.size for s in info.siblings}

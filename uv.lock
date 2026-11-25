@@ -1552,6 +1552,7 @@ version = "0.1.0"
 source = { editable = "." }
 dependencies = [
     { name = "adaption" },
+    { name = "huggingface-hub" },
     { name = "jsonschema" },
     { name = "kaggle" },
     { name = "mlx-lm" },
@@ -1563,6 +1564,7 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "adaption", specifier = ">=0.7.0" },
+    { name = "huggingface-hub", specifier = ">=0.30" },
     { name = "jsonschema", specifier = ">=4.26.0" },
     { name = "kaggle", specifier = ">=2.2.5" },
     { name = "mlx-lm", specifier = ">=0.32.2" },
