@@ -1,0 +1,26 @@
+{
+  "v2_2b_t1": {
+    "exact_match": 0.900990099009901,
+    "item_f1": 0.9620253164556962,
+    "null_accuracy": 0.9946524064171123,
+    "schema_valid": 1.0
+  },
+  "v2_2b_t2": {
+    "exact_match": 0.9117647058823529,
+    "item_f1": 0.9492753623188406,
+    "null_accuracy": 0.9974160206718347,
+    "schema_valid": 0.9901960784313726
+  },
+  "v2_4b_t1": {
+    "exact_match": 0.9801980198019802,
+    "item_f1": 1.0,
+    "null_accuracy": 1.0,
+    "schema_valid": 1.0
+  },
+  "v2_4b_t2": {
+    "exact_match": 0.9313725490196079,
+    "item_f1": 0.9745454545454545,
+    "null_accuracy": 1.0,
+    "schema_valid": 1.0
+  }
+}

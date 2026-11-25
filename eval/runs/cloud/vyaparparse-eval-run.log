@@ -1,33 +1,51 @@
-[{"stream_name":"stdout","time":25.501781224,"data":"GPUs: 2 ['Tesla T4', 'Tesla T4']\n"}
-,{"stream_name":"stderr","time":26.214126741,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
-,{"stream_name":"stderr","time":31.418318073000002,"data":"[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"}
-,{"stream_name":"stderr","time":89.124283324,"data":"\rFetching 2 files:   0%|          | 0/2 [00:00\u003c?, ?it/s]\rFetching 2 files:  50%|█████     | 1/2 [00:49\u003c00:49, 49.31s/it]\rFetching 2 files: 100%|██████████| 2/2 [00:49\u003c00:00, 24.66s/it]\n"}
-,{"stream_name":"stderr","time":95.235726247,"data":"\rLoading weights:   0%|          | 0/723 [00:00\u003c?, ?it/s]\rLoading weights:   0%|          | 1/723 [00:01\u003c19:16,  1.60s/it]\rLoading weights:  15%|█▍        | 106/723 [00:01\u003c00:07, 86.10it/s]\rLoading weights:  23%|██▎       | 165/723 [00:02\u003c00:05, 97.89it/s]\rLoading weights:  28%|██▊       | 203/723 [00:02\u003c00:05, 96.61it/s]\rLoading weights:  32%|███▏      | 230/723 [00:02\u003c00:04, 101.96it/s]\rLoading weights:  35%|███▍      | 252/723 [00:03\u003c00:04, 102.27it/s]\rLoading weights:  37%|███▋      | 270/723 [00:03\u003c00:04, 108.40it/s]\rLoading weights:  40%|███▉      | 287/723 [00:03\u003c00:03, 109.33it/s]\rLoading weights:  42%|████▏     | 302/723 [00:03\u003c00:03, 114.24it/s]\rLoading weights:  44%|████▍     | 317/723 [00:03\u003c00:03, 103.60it/s]\rLoading weights:  46%|████▌     | 330/723 [00:03\u003c00:03, 101.77it/s]\rLoading weights:  48%|████▊     | 344/723 [00:03\u003c00:03, 99.07it/s] \rLoading weights:  50%|████▉     | 358/723 [00:04\u003c00:03, 96.37it/s]\rLoading weights:  51%|█████▏    | 371/723 [00:04\u003c00:03, 100.64it/s]\rLoading weights:  53%|█████▎    | 385/723 [00:04\u003c00:03, 107.51it/s]\rLoading weights:  55%|█████▍    | 397/723 [00:04\u003c00:02, 109.61it/s]\rLoading weights:  57%|█████▋    | 411/723 [00:04\u003c00:02, 106.76it/s]\rLoading weights:  59%|█████▊    | 424/723 [00:04\u003c00:02, 111.31it/s]\rLoading weights:  76%|███████▌  | 550/723 [00:04\u003c00:00, 408.56it/s]\rLoading weights:  90%|████████▉ | 650/723 [00:04\u003c00:00, 567.47it/s]\rLoading weights: 100%|██████████| 723/723 [00:04\u003c00:00, 147.17it/s]\n"}
-,{"stream_name":"stdout","time":95.699047308,"data":"loaded Qwen/Qwen3.5-4B as Qwen3_5ForConditionalGeneration\n"}
-,{"stream_name":"stderr","time":96.422981577,"data":"[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.\n"}
-,{"stream_name":"stderr","time":99.338662557,"data":"[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.\n"}
-,{"stream_name":"stderr","time":103.535326173,"data":"[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.\n"}
-,{"stream_name":"stderr","time":103.766922962,"data":"[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.\n"}
-,{"stream_name":"stdout","time":444.652069929,"data":"base_4b t1 {'exact_match': 0.6831683168316832, 'item_f1': 0.8709677419354839, 'null_accuracy': 0.9545454545454546, 'schema_valid': 0.9900990099009901} 419s\n"}
-,{"stream_name":"stdout","time":776.40975392,"data":"base_4b t2 {'exact_match': 0.5882352941176471, 'item_f1': 0.7925925925925926, 'null_accuracy': 0.9612403100775194, 'schema_valid': 0.9901960784313726} 751s\n"}
-,{"stream_name":"stdout","time":776.554883391,"data":"{\n"}
-,{"stream_name":"stdout","time":776.554923093,"data":"  \"base_4b_t1\": {\n"}
-,{"stream_name":"stdout","time":776.55492969,"data":"    \"exact_match\": 0.6831683168316832,\n"}
-,{"stream_name":"stdout","time":776.554934291,"data":"    \"item_f1\": 0.8709677419354839,\n"}
-,{"stream_name":"stdout","time":776.55493912,"data":"    \"null_accuracy\": 0.9545454545454546,\n"}
-,{"stream_name":"stdout","time":776.554944055,"data":"    \"schema_valid\": 0.9900990099009901\n"}
-,{"stream_name":"stdout","time":776.554948953,"data":"  },\n"}
-,{"stream_name":"stdout","time":776.554953356,"data":"  \"base_4b_t2\": {\n"}
-,{"stream_name":"stdout","time":776.554958228,"data":"    \"exact_match\": 0.5882352941176471,\n"}
-,{"stream_name":"stdout","time":776.554963551,"data":"    \"item_f1\": 0.7925925925925926,\n"}
-,{"stream_name":"stdout","time":776.554968348,"data":"    \"null_accuracy\": 0.9612403100775194,\n"}
-,{"stream_name":"stdout","time":776.554972601,"data":"    \"schema_valid\": 0.9901960784313726\n"}
-,{"stream_name":"stdout","time":776.554976871,"data":"  }\n"}
-,{"stream_name":"stdout","time":776.55498079,"data":"}\n"}
-,{"stream_name":"stderr","time":782.881265092,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
-,{"stream_name":"stderr","time":782.881298095,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
-,{"stream_name":"stderr","time":783.085119894,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
-,{"stream_name":"stderr","time":783.085144981,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
-,{"stream_name":"stderr","time":783.837290806,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
-,{"stream_name":"stderr","time":784.706635261,"data":"[NbConvertApp] Writing 303352 bytes to __results__.html\n"}
+[{"stream_name":"stdout","time":28.914347844,"data":"GPUs: 2 ['Tesla T4', 'Tesla T4']\n"}
+,{"stream_name":"stderr","time":29.178793045,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":31.168578712,"data":"[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stderr","time":71.32957875,"data":"\rLoading weights:   0%|          | 0/617 [00:00\u003c?, ?it/s]\rLoading weights:   0%|          | 1/617 [00:01\u003c11:52,  1.16s/it]\rLoading weights:  36%|███▋      | 224/617 [00:01\u003c00:01, 243.19it/s]\rLoading weights:  56%|█████▌    | 344/617 [00:01\u003c00:00, 273.06it/s]\rLoading weights:  72%|███████▏  | 444/617 [00:01\u003c00:00, 360.57it/s]\rLoading weights:  90%|████████▉ | 554/617 [00:01\u003c00:00, 468.66it/s]\rLoading weights: 100%|██████████| 617/617 [00:01\u003c00:00, 315.13it/s]\n"}
+,{"stream_name":"stdout","time":71.633659083,"data":"loaded Qwen/Qwen3.5-2B as Qwen3_5ForConditionalGeneration\n"}
+,{"stream_name":"stdout","time":73.092473552,"data":"merged 96/96 adapter layers (scale 2.0)\n"}
+,{"stream_name":"stderr","time":73.791370198,"data":"[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.\n"}
+,{"stream_name":"stderr","time":77.546339896,"data":"[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.\n"}
+,{"stream_name":"stderr","time":80.89482090999999,"data":"[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.\n"}
+,{"stream_name":"stderr","time":80.950241303,"data":"[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.\n"}
+,{"stream_name":"stdout","time":170.115151591,"data":"v2_2b t1 {'exact_match': 0.900990099009901, 'item_f1': 0.9620253164556962, 'null_accuracy': 0.9946524064171123, 'schema_valid': 1.0} 141s\n"}
+,{"stream_name":"stdout","time":258.878836283,"data":"v2_2b t2 {'exact_match': 0.9117647058823529, 'item_f1': 0.9492753623188406, 'null_accuracy': 0.9974160206718347, 'schema_valid': 0.9901960784313726} 230s\n"}
+,{"stream_name":"stderr","time":308.264486268,"data":"\rFetching 2 files:   0%|          | 0/2 [00:00\u003c?, ?it/s]\rFetching 2 files:  50%|█████     | 1/2 [00:47\u003c00:47, 47.52s/it]\rFetching 2 files: 100%|██████████| 2/2 [00:47\u003c00:00, 23.76s/it]\n"}
+,{"stream_name":"stderr","time":314.039712052,"data":"\rLoading weights:   0%|          | 0/723 [00:00\u003c?, ?it/s]\rLoading weights:   0%|          | 1/723 [00:01\u003c23:04,  1.92s/it]\rLoading weights:  20%|█▉        | 142/723 [00:02\u003c00:06, 96.50it/s]\rLoading weights:  29%|██▉       | 208/723 [00:02\u003c00:05, 95.90it/s]\rLoading weights:  34%|███▍      | 249/723 [00:03\u003c00:04, 101.82it/s]\rLoading weights:  39%|███▊      | 279/723 [00:03\u003c00:04, 97.51it/s] \rLoading weights:  42%|████▏     | 301/723 [00:03\u003c00:04, 104.48it/s]\rLoading weights:  44%|████▍     | 321/723 [00:03\u003c00:04, 100.42it/s]\rLoading weights:  47%|████▋     | 337/723 [00:03\u003c00:03, 103.54it/s]\rLoading weights:  49%|████▊     | 352/723 [00:04\u003c00:03, 106.53it/s]\rLoading weights:  51%|█████     | 366/723 [00:04\u003c00:03, 90.04it/s] \rLoading weights:  53%|█████▎    | 383/723 [00:04\u003c00:03, 99.64it/s]\rLoading weights:  55%|█████▍    | 397/723 [00:04\u003c00:03, 102.78it/s]\rLoading weights:  57%|█████▋    | 411/723 [00:04\u003c00:03, 101.21it/s]\rLoading weights:  59%|█████▊    | 423/723 [00:04\u003c00:02, 103.17it/s]\rLoading weights:  71%|███████   | 514/723 [00:04\u003c00:00, 283.58it/s]\rLoading weights:  84%|████████▍ | 610/723 [00:05\u003c00:00, 447.37it/s]\rLoading weights:  98%|█████████▊| 710/723 [00:05\u003c00:00, 588.00it/s]\rLoading weights: 100%|██████████| 723/723 [00:05\u003c00:00, 141.06it/s]\n"}
+,{"stream_name":"stdout","time":314.351211633,"data":"loaded Qwen/Qwen3.5-4B as Qwen3_5ForConditionalGeneration\n"}
+,{"stream_name":"stdout","time":342.665580427,"data":"merged 128/128 adapter layers (scale 2.0)\n"}
+,{"stream_name":"stdout","time":579.244086576,"data":"v2_4b t1 {'exact_match': 0.9801980198019802, 'item_f1': 1.0, 'null_accuracy': 1.0, 'schema_valid': 1.0} 320s\n"}
+,{"stream_name":"stdout","time":806.856784168,"data":"v2_4b t2 {'exact_match': 0.9313725490196079, 'item_f1': 0.9745454545454545, 'null_accuracy': 1.0, 'schema_valid': 1.0} 548s\n"}
+,{"stream_name":"stdout","time":807.0057828,"data":"{\n"}
+,{"stream_name":"stdout","time":807.005814121,"data":"  \"v2_2b_t1\": {\n"}
+,{"stream_name":"stdout","time":807.005820898,"data":"    \"exact_match\": 0.900990099009901,\n"}
+,{"stream_name":"stdout","time":807.005826356,"data":"    \"item_f1\": 0.9620253164556962,\n"}
+,{"stream_name":"stdout","time":807.005831168,"data":"    \"null_accuracy\": 0.9946524064171123,\n"}
+,{"stream_name":"stdout","time":807.005835626,"data":"    \"schema_valid\": 1.0\n"}
+,{"stream_name":"stdout","time":807.005840097,"data":"  },\n"}
+,{"stream_name":"stdout","time":807.005844332,"data":"  \"v2_2b_t2\": {\n"}
+,{"stream_name":"stdout","time":807.00584875,"data":"    \"exact_match\": 0.9117647058823529,\n"}
+,{"stream_name":"stdout","time":807.005853293,"data":"    \"item_f1\": 0.9492753623188406,\n"}
+,{"stream_name":"stdout","time":807.005857891,"data":"    \"null_accuracy\": 0.9974160206718347,\n"}
+,{"stream_name":"stdout","time":807.00586238,"data":"    \"schema_valid\": 0.9901960784313726\n"}
+,{"stream_name":"stdout","time":807.005866904,"data":"  },\n"}
+,{"stream_name":"stdout","time":807.005871169,"data":"  \"v2_4b_t1\": {\n"}
+,{"stream_name":"stdout","time":807.005875569,"data":"    \"exact_match\": 0.9801980198019802,\n"}
+,{"stream_name":"stdout","time":807.005880111,"data":"    \"item_f1\": 1.0,\n"}
+,{"stream_name":"stdout","time":807.00588452,"data":"    \"null_accuracy\": 1.0,\n"}
+,{"stream_name":"stdout","time":807.005896146,"data":"    \"schema_valid\": 1.0\n"}
+,{"stream_name":"stdout","time":807.005899842,"data":"  },\n"}
+,{"stream_name":"stdout","time":807.005902764,"data":"  \"v2_4b_t2\": {\n"}
+,{"stream_name":"stdout","time":807.005905752,"data":"    \"exact_match\": 0.9313725490196079,\n"}
+,{"stream_name":"stdout","time":807.005909099,"data":"    \"item_f1\": 0.9745454545454545,\n"}
+,{"stream_name":"stdout","time":807.005912205,"data":"    \"null_accuracy\": 1.0,\n"}
+,{"stream_name":"stdout","time":807.005915239,"data":"    \"schema_valid\": 1.0\n"}
+,{"stream_name":"stdout","time":807.005918323,"data":"  }\n"}
+,{"stream_name":"stdout","time":807.005921265,"data":"}\n"}
+,{"stream_name":"stderr","time":815.041756878,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":815.041790884,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":815.285030009,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":815.28507908,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":816.095925085,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":817.092643999,"data":"[NbConvertApp] Writing 303352 bytes to __results__.html\n"}
 ]
