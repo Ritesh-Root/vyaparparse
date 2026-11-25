@@ -23,7 +23,7 @@ def main():
     ds_id, name = sys.argv[1], sys.argv[2]
     c = Adaption()
     st = c.datasets.wait_for_completion(ds_id, timeout=3600)
-    print("status:", st.status, "rows:", st.row_count, "prompt col:", st.prompt_column, "completion col:", st.completion_column)
+    print("status:", st.status, "rows:", st.row_count)
     out = ROOT / "data/raw" / f"{name}.jsonl"
     out.parent.mkdir(parents=True, exist_ok=True)
     c.datasets.download(ds_id, file_format="jsonl").write_to_file(out)
@@ -31,8 +31,10 @@ def main():
     print("downloaded", len(rows), "rows ->", out)
     print("columns:", list(rows[0].keys()))
 
-    pcol = st.prompt_column or "prompt"
-    ccol = st.completion_column or "completion"
+    cols = list(rows[0].keys())
+    pcol = next(k for k in ["prompt", "original_prompt", "enhanced_prompt"] + cols if k in cols and "prompt" in k)
+    ccol = next(k for k in ["completion", "original_completion", "enhanced_completion"] + cols if k in cols and ("completion" in k or "response" in k))
+    print("using", pcol, "->", ccol)
     stats = Counter()
     actions = Counter()
     leaks = 0
