@@ -19,7 +19,7 @@ import torch  # noqa: E402
 from safetensors.torch import load_file  # noqa: E402
 from transformers import AutoTokenizer  # noqa: E402
 
-DATA = glob.glob("/kaggle/input/*/jobs.json")[0].rsplit("/", 1)[0]
+DATA = glob.glob("/kaggle/input/**/jobs.json", recursive=True)[0].rsplit("/", 1)[0]
 sys.path.insert(0, DATA)
 sys.path.insert(0, os.path.join(DATA, "eval"))
 from vyapar.spec import build_prompt  # noqa: E402
