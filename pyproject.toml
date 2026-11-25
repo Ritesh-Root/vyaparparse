@@ -7,6 +7,8 @@ dependencies = [
     "adaption>=0.7.0",
     "jsonschema>=4.26.0",
     "mlx-lm>=0.32.2",
+    "safetensors>=0.8.0",
+    "zstandard>=0.25.0",
 ]
 
 [project.scripts]
