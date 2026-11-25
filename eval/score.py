@@ -46,12 +46,20 @@ def _qty_eq(a, b):
         return False
 
 
+HONORIFICS = re.compile(r"\b(ji|bhai|bhaiya|aunty|auntie|uncle|didi|sir|madam|mrs?\.?|ms\.?)\b", re.I)
+
+
+def _norm_name(s):
+    return " ".join(HONORIFICS.sub(" ", s.lower()).split())
+
+
 def _name_eq(a, b):
     if a is None or b is None:
         return a is None and b is None
     if not isinstance(a, str):
         return False
-    return SequenceMatcher(None, a.lower().strip(), b.lower().strip()).ratio() >= 0.8
+    a, b = _norm_name(a), _norm_name(b)
+    return a == b or SequenceMatcher(None, a, b).ratio() >= 0.8
 
 
 def _items(obj):

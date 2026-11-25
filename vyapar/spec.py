@@ -102,7 +102,12 @@ RULES:
 - Convert quantities to the sku's unit: 250 g -> 0.25 kg, 500 ml -> 0.5 l; paav = 0.25, aadha = 0.5, sawa = 1.25, dedh = 1.5, dhai = 2.5; 1 dozen/darjan = 12 pcs; 1 tray eggs = 30.
 - If only a money amount is given (e.g. "10 rupay ka dhaniya") or no quantity at all, qty is null. Never guess a quantity.
 - Plain "chawal"/"rice" means rice_regular; plain "dal"/"daal" means toor_dal.
-- Use the final quantity if the customer corrects themselves; ignore past orders, prices and phone/flat numbers.
+- Number words in any Indian language count as quantities (e.g. do/don/be/rendu/duto = 2; "do kilo" = 2 kg even though "bhej do" means "send").
+- Pack x size: "2 packet aadha aadha litre wale" = 2 x 0.5 = 1 l; "4 packet 250 gram" = 1 kg.
+- A correction inside the same message ("3 kilo... nahi 2 kilo") is still new_order with the final quantity. Use update_items only when the customer changes an order placed earlier (e.g. "subah 3 kilo bola tha, 2 hi bhejna", "order mein aata 10 kilo kar do").
+- Ignore past purchases, prices and phone/flat numbers when reading quantities.
+- Delivery cues: bhej do / bhejna / bhijwa do / ghar pe / send / deliver -> "home"; aake le jaunga / collect / pick up -> "pickup".
+- Payment cues: cash / note / chutta / cash on delivery -> "cash"; UPI / GPay / PhonePe / Paytm / scanner / QR -> "upi"; udhaar / khate mein likh lo / hisaab mein jod do -> "udhaar".
 - remove_items / update_items list only the affected items (with the new quantity for updates; qty null when removing a whole item).
 - cancel_order and not_an_order have an empty items list. Questions, complaints, greetings and payment confirmations are not_an_order.
 - Any field the message does not mention is null (or an empty list)."""
