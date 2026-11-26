@@ -7,9 +7,12 @@ for SIZE in 2B 4B; do
   s=$(echo $SIZE | tr A-Z a-z)
   D=build/hf_release/VyaparParse-$SIZE
   if [ ! -f "$D/model.safetensors.index.json" ]; then
-    rm -rf "$D" && mkdir -p "$D"
-    echo "== $SIZE: downloading from Kaggle Models"
-    uv run --env-file .env kaggle models instances versions download "ritesh2006/vyaparparse-$s/transformers/default/1" -p "$D" --untar -q
+    mkdir -p "$D"   # keep any .kaggle-partial so the download resumes
+    echo "== $SIZE: downloading from Kaggle Models (resumable)"
+    for attempt in 1 2 3 4 5 6 7 8; do
+      if uv run --env-file .env kaggle models instances versions download "ritesh2006/vyaparparse-$s/transformers/default/1" -p "$D" --untar -q; then break; fi
+      echo "   download interrupted (attempt $attempt), resuming in 30s"; sleep 30
+    done
     find "$D" -name '*.tar.gz' -exec tar xzf {} -C "$D" \; -delete 2>/dev/null || true
   else
     echo "== $SIZE: reusing downloaded files"
