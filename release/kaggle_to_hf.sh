@@ -3,7 +3,7 @@
 # Network transfer only, no local compute. Deletes each local copy after a verified upload.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-for SIZE in 2B 4B; do
+for SIZE in ${SIZES:-2B 4B}; do
   s=$(echo $SIZE | tr A-Z a-z)
   D=build/hf_release/VyaparParse-$SIZE
   if [ ! -f "$D/model.safetensors.index.json" ]; then
