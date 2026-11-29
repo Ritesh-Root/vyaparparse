@@ -1,0 +1,39 @@
+{
+  "judge_model": "deepseek-v4-flash (Adaption Responses API)",
+  "n": 300,
+  "by_kind": {
+    "good": {
+      "n": 100,
+      "pass": 90,
+      "fail": 9,
+      "no_verdict": 1
+    },
+    "numbers_changed": {
+      "n": 100,
+      "pass": 73,
+      "fail": 25,
+      "no_verdict": 2
+    },
+    "subtle_cue": {
+      "n": 33,
+      "pass": 0,
+      "fail": 32,
+      "no_verdict": 1
+    },
+    "subtle_drop": {
+      "n": 27,
+      "pass": 0,
+      "fail": 26,
+      "no_verdict": 1
+    },
+    "subtle_qty": {
+      "n": 40,
+      "pass": 1,
+      "fail": 37,
+      "no_verdict": 2
+    }
+  },
+  "planted_fakes_caught": "99/100 rejected (only an explicit faithful=true is kept)",
+  "good_rows_kept": "90/100",
+  "cost_usd_total": 0.0408
+}
