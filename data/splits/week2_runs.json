@@ -1,0 +1,9 @@
+{
+ "translate_newlang": "b925f7be-08ad-47ee-a54e-8801b4ab8df6",
+ "localize_kokmai": "d501e880-c1db-4350-92fb-3ad9f5281185",
+ "localize_cue": "2c75a3d7-67ab-4828-9315-cdadcf4879e7",
+ "adapt_pilot": {
+  "dataset_id": "390ec619-54d4-4f23-9fb7-9152cef17389",
+  "run_id": "dataset-e73c996b-324d-4ecb-a36e-5ce4952fc62f-1795963522482"
+ }
+}

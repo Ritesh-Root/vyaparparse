@@ -17,7 +17,20 @@ def _ascii_digit(ch):
     d = unicodedata.decimal(ch, None)
     return str(d) if d is not None else ch
 WORD_QTY = re.compile(r"\b(paav|pav|aadha|adha|aadhi|half|quarter|sawa|dedh|dhai|dhaai|paune|darjan|dozen|tray|teen paav|"
-                      r"ek|do|teen|char|paanch|chhe|saat|aath|das|barah|pandrah|bees|nahi)\b", re.I)
+                      r"ek|teen|char|paanch|chhe|saat|aath|das|barah|pandrah|bees|nahi|"
+                      # regional number words emitted by generator v2 (translators reinterpret these)
+                      r"oru|ekta|okati|rendu|duto|don|be|moonu|tinte|tran|naalu|charte|chaar|naalugu|anju|paanchta|paach|aidu|"
+                      r"aaru|chhoyta|saha|cha|pathu|dosh|daha)\b", re.I)
+# "do" is 2 ("do kilo", "do maggi") but also the verb "give/do" ("bhej do", "kar do"). Only the number sense is a word quantity.
+DO_VERB_BEFORE = re.compile(r"\b(bhej|de|kar|rakh|bata|daal|dal|likh|jod|hata|bhijwa|nikaal|nikal|pahucha|mila|dikha|check|cancel|"
+                            r"add|plus|bana|bhejwa|pack|lag|chhod|bol|samjha|confirm|deliver|send)\s+do\b", re.I)
+
+
+def has_word_qty(text):
+    if WORD_QTY.search(text):
+        return True
+    n_do = len(re.findall(r"\bdo\b", text, re.I))
+    return n_do > len(DO_VERB_BEFORE.findall(text))
 
 
 def nums(text):
@@ -45,7 +58,7 @@ def main():
         if s is None:
             why["no source row"] += 1
             continue
-        if WORD_QTY.search(s["original_prompt"]):
+        if has_word_qty(s["original_prompt"]):
             why["source has word quantities"] += 1
             continue
         if nums(s["original_prompt"]) != nums(r["original_prompt"]):
