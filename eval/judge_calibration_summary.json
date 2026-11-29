@@ -35,5 +35,12 @@
   },
   "planted_fakes_caught": "99/100 rejected (only an explicit faithful=true is kept)",
   "good_rows_kept": "90/100",
-  "cost_usd_total": 0.0408
+  "cost_usd_total": 0.0408,
+  "batched_judge_used_for_v3": {
+    "batch_size": 20,
+    "planted_fakes_kept_out": "100/100",
+    "good_rows_kept": "98/100",
+    "no_verdict": 0,
+    "cost_usd_300_rows": 0.0144
+  }
 }
