@@ -8,7 +8,7 @@ JOBS=$1; shift
 USER=$(uv run --env-file .env kaggle config view 2>/dev/null | awk '/username/{print $3}')
 B=build/kaggle_ds; K=build/kaggle_kernel
 rm -rf "$B" "$K"; mkdir -p "$B/vyapar" "$B/eval" "$B/adapters" "$K"
-cp vyapar/*.py "$B/vyapar/"; cp eval/score.py eval/testset.jsonl eval/testset_v2.jsonl "$B/eval/"
+cp vyapar/*.py "$B/vyapar/"; cp eval/score.py eval/testset.jsonl eval/testset_v2.jsonl "$B/eval/"; [ -f eval/testset_silver.jsonl ] && cp eval/testset_silver.jsonl "$B/eval/"
 for a in "$@"; do mkdir -p "$B/adapters/$a"; cp "checkpoints/$a/adapter_config.json" "checkpoints/$a/adapter_model.safetensors" "$B/adapters/$a/"; done
 echo "$JOBS" > "$B/jobs.json"
 cat > "$B/dataset-metadata.json" <<EOF

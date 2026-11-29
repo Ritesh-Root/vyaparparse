@@ -88,6 +88,8 @@ def run(model, tok, rows, bs=16):
 def main():
     jobs = json.load(open(os.path.join(DATA, "jobs.json")))
     testsets = {"t1": os.path.join(DATA, "eval/testset.jsonl"), "t2": os.path.join(DATA, "eval/testset_v2.jsonl")}
+    if os.path.exists(os.path.join(DATA, "eval/testset_silver.jsonl")):
+        testsets["t3"] = os.path.join(DATA, "eval/testset_silver.jsonl")  # multilingual silver (machine-translated, verified)
     summary = {}
     for job in jobs:
         t0 = time.time()
