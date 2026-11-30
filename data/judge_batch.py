@@ -25,14 +25,16 @@ BATCH_INSTR = INSTR.replace(
     "You will receive several numbered cases. Judge each independently. Reply with ONLY a JSON array, one object per case, in order:\n"
     '[{"i": <case number>, "faithful": true|false, "problem": "<empty if faithful, else the specific mismatch>"}, ...]')
 assert BATCH_INSTR != INSTR, "rubric replacement failed"
+BRIEF = ("\n\nBe efficient: check each case quickly (items, quantities, action, cues) and do not deliberate at length. "
+         "Keep your reasoning under 150 words per case.")
 lock = threading.Lock()
 
 
-def judge_batch(c, model, rows, max_tok):
+def judge_batch(c, model, rows, max_tok, brief=False):
     body = "\n\n".join(f"### CASE {i}\nMESSAGE:\n{r['prompt']}\nCLAIMED ORDER JSON:\n{r['completion']}" for i, r in enumerate(rows, 1))
     for attempt in range(8):
         try:
-            resp = c.responses.create(model=model, instructions=BATCH_INSTR, input=body, temperature=0, max_output_tokens=max_tok)
+            resp = c.responses.create(model=model, instructions=BATCH_INSTR + (BRIEF if brief else ""), input=body, temperature=0, max_output_tokens=max_tok)
             txt = "".join(getattr(x, "text", "") for o in resp.output if o.type == "message" for x in o.content)
             m = re.search(r"\[.*\]", txt, re.S)
             arr = json.loads(m.group(0)) if m else []
@@ -62,6 +64,7 @@ def main():
     ap.add_argument("--batch", type=int, default=20)
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--max-tokens", type=int, default=12000)
+    ap.add_argument("--brief", action="store_true", help="ask the judge to reason briefly (much faster under the token-rate limit)")
     a = ap.parse_args()
     c = Adaption()
     rows = [json.loads(l) for l in open(a.inp)]
@@ -75,7 +78,7 @@ def main():
     n = [0]
 
     def work(b):
-        res = judge_batch(c, a.model, b, a.max_tokens)
+        res = judge_batch(c, a.model, b, a.max_tokens, a.brief)
         with lock, open(a.out, "a") as f:
             for r, v in zip(b, res):
                 f.write(json.dumps({**r, "judge": v}, ensure_ascii=False) + "\n")

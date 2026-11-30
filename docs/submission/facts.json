@@ -1,0 +1,392 @@
+{
+ "eval_exact_match_pct": {
+  "base_2b_t1": {
+   "exact_match": 13.9,
+   "item_f1": 0.621,
+   "null_accuracy": 45.7,
+   "schema_valid": 92.1
+  },
+  "base_2b_t2": {
+   "exact_match": 9.8,
+   "item_f1": 0.582,
+   "null_accuracy": 42.6,
+   "schema_valid": 91.2
+  },
+  "base_4b_t1": {
+   "exact_match": 68.3,
+   "item_f1": 0.871,
+   "null_accuracy": 95.5,
+   "schema_valid": 99.0
+  },
+  "base_4b_t2": {
+   "exact_match": 58.8,
+   "item_f1": 0.793,
+   "null_accuracy": 96.1,
+   "schema_valid": 99.0
+  },
+  "v1_2b_t1": {
+   "exact_match": 88.1,
+   "item_f1": 0.956,
+   "null_accuracy": 99.5,
+   "schema_valid": 100.0
+  },
+  "v1_2b_t2": {
+   "exact_match": 80.4,
+   "item_f1": 0.895,
+   "null_accuracy": 99.2,
+   "schema_valid": 100.0
+  },
+  "v2_2b_t1": {
+   "exact_match": 90.1,
+   "item_f1": 0.962,
+   "null_accuracy": 99.5,
+   "schema_valid": 100.0
+  },
+  "v2_2b_t2": {
+   "exact_match": 91.2,
+   "item_f1": 0.949,
+   "null_accuracy": 99.7,
+   "schema_valid": 99.0
+  },
+  "v2_4b_t1": {
+   "exact_match": 98.0,
+   "item_f1": 1.0,
+   "null_accuracy": 100.0,
+   "schema_valid": 100.0
+  },
+  "v2_4b_t2": {
+   "exact_match": 93.1,
+   "item_f1": 0.975,
+   "null_accuracy": 100.0,
+   "schema_valid": 100.0
+  },
+  "hosted_deepseek-v4-flash_t1": {
+   "exact_match": 97.0,
+   "item_f1": 1.0,
+   "null_accuracy": 99.5,
+   "schema_valid": 100.0,
+   "cost_usd": 0.005
+  },
+  "hosted_qwen3.5-397b_t1": {
+   "exact_match": 91.1,
+   "item_f1": 0.961,
+   "null_accuracy": 99.7,
+   "schema_valid": 93.1,
+   "cost_usd": 0.651
+  },
+  "hosted_qwen3.5-397b_t2": {
+   "exact_match": 90.2,
+   "item_f1": 0.962,
+   "null_accuracy": 99.5,
+   "schema_valid": 92.2,
+   "cost_usd": 0.662
+  }
+ },
+ "per_bucket_t2": {
+  "base_2b": {
+   "basic": 12,
+   "alias": 0,
+   "units": 0,
+   "numerals": 0,
+   "boundary": 0,
+   "distractor": 0,
+   "null_trap": 0,
+   "cues": 0,
+   "not_order": 86,
+   "modify": 17,
+   "script": 14,
+   "unmatched": 0,
+   "messy": 20
+  },
+  "base_4b": {
+   "basic": 100,
+   "alias": 50,
+   "units": 45,
+   "numerals": 20,
+   "boundary": 100,
+   "distractor": 62,
+   "null_trap": 86,
+   "cues": 30,
+   "not_order": 86,
+   "modify": 83,
+   "script": 71,
+   "unmatched": 0,
+   "messy": 40
+  },
+  "v1_2b": {
+   "basic": 100,
+   "alias": 100,
+   "units": 73,
+   "numerals": 50,
+   "boundary": 86,
+   "distractor": 88,
+   "null_trap": 86,
+   "cues": 50,
+   "not_order": 100,
+   "modify": 100,
+   "script": 86,
+   "unmatched": 50,
+   "messy": 80
+  },
+  "v2_2b": {
+   "basic": 100,
+   "alias": 92,
+   "units": 91,
+   "numerals": 80,
+   "boundary": 100,
+   "distractor": 88,
+   "null_trap": 100,
+   "cues": 90,
+   "not_order": 100,
+   "modify": 100,
+   "script": 86,
+   "unmatched": 75,
+   "messy": 80
+  },
+  "v2_4b": {
+   "basic": 100,
+   "alias": 100,
+   "units": 91,
+   "numerals": 80,
+   "boundary": 86,
+   "distractor": 88,
+   "null_trap": 100,
+   "cues": 90,
+   "not_order": 100,
+   "modify": 100,
+   "script": 86,
+   "unmatched": 100,
+   "messy": 100
+  }
+ },
+ "autoscientist_runs": [
+  {
+   "name": "v2_2b",
+   "run_id": "0615d1f1-f3e2-4957-8497-43aa2c99c3fd",
+   "model": "Qwen/Qwen3.5-2B",
+   "status": "succeeded",
+   "iterations": 3.0,
+   "best_win_rate": 0.9456,
+   "best_hyperparams": {
+    "training_type": "lora",
+    "n_epochs": 2.0,
+    "learning_rate": 0.0001,
+    "batch_size": "max",
+    "lora_r": 32.0,
+    "lora_alpha": 64.0,
+    "lora_dropout": 0.0,
+    "lora_trainable_modules": "k_proj,up_proj,o_proj,q_proj,down_proj,v_proj,gate_proj",
+    "lr_scheduler_type": "cosine",
+    "min_lr_ratio": 0.1,
+    "scheduler_num_cycles": 0.5,
+    "warmup_ratio": 0.1,
+    "max_grad_norm": 2.0,
+    "weight_decay": 0.0,
+    "train_on_inputs": false,
+    "dpo_beta": null,
+    "dpo_normalize_logratios_by_length": null,
+    "rpo_alpha": null,
+    "simpo_gamma": null
+   },
+   "error": null
+  },
+  {
+   "name": "v2_4b",
+   "run_id": "88f5f34b-e6d9-4a25-801f-18738cee21e8",
+   "model": "Qwen/Qwen3.5-4B",
+   "status": "succeeded",
+   "iterations": 3.0,
+   "best_win_rate": 0.7704,
+   "best_hyperparams": {
+    "training_type": "lora",
+    "n_epochs": 1.0,
+    "learning_rate": 5e-05,
+    "batch_size": "max",
+    "lora_r": 64.0,
+    "lora_alpha": 128.0,
+    "lora_dropout": 0.05,
+    "lora_trainable_modules": "k_proj,up_proj,o_proj,q_proj,down_proj,v_proj,gate_proj",
+    "lr_scheduler_type": "cosine",
+    "min_lr_ratio": 0.1,
+    "scheduler_num_cycles": 0.5,
+    "warmup_ratio": 0.1,
+    "max_grad_norm": 1.0,
+    "weight_decay": 0.01,
+    "train_on_inputs": false,
+    "dpo_beta": null,
+    "dpo_normalize_logratios_by_length": null,
+    "rpo_alpha": null,
+    "simpo_gamma": null
+   },
+   "error": null
+  }
+ ],
+ "autoscientist_runs_earlier": {
+  "smoke_2b_1k": {
+   "best_win_rate": 0.7598,
+   "rows": 1000
+  },
+  "v1_2b": {
+   "best_win_rate": 0.9455,
+   "rows": 5597,
+   "lora_r": 32,
+   "n_epochs": 4,
+   "learning_rate": 0.0001
+  }
+ },
+ "judge_calibration": {
+  "judge_model": "deepseek-v4-flash (Adaption Responses API)",
+  "n": 300,
+  "by_kind": {
+   "good": {
+    "n": 100,
+    "pass": 90,
+    "fail": 9,
+    "no_verdict": 1
+   },
+   "numbers_changed": {
+    "n": 100,
+    "pass": 73,
+    "fail": 25,
+    "no_verdict": 2
+   },
+   "subtle_cue": {
+    "n": 33,
+    "pass": 0,
+    "fail": 32,
+    "no_verdict": 1
+   },
+   "subtle_drop": {
+    "n": 27,
+    "pass": 0,
+    "fail": 26,
+    "no_verdict": 1
+   },
+   "subtle_qty": {
+    "n": 40,
+    "pass": 1,
+    "fail": 37,
+    "no_verdict": 2
+   }
+  },
+  "planted_fakes_caught": "99/100 rejected (only an explicit faithful=true is kept)",
+  "good_rows_kept": "90/100",
+  "cost_usd_total": 0.0408,
+  "batched_judge_used_for_v3": {
+   "batch_size": 20,
+   "planted_fakes_kept_out": "100/100",
+   "good_rows_kept": "98/100",
+   "no_verdict": 0,
+   "cost_usd_300_rows": 0.0144
+  }
+ },
+ "frozen_testsets_sha256": {
+  "eval/testset.jsonl": "28735972865afa36cb6c2c1ca955359cdfa3c2239c9cdc21324812ab9697c4ab",
+  "eval/testset_v2.jsonl": "b5fd78263964b83b61470279be28207c323cd9900c1ec9723be0e82aa0518c23"
+ },
+ "adaption_credit_ledger": [
+  {
+   "op": "invent pilot (Invent a Dataset)",
+   "rows_out": 100,
+   "credits": 10,
+   "outcome": "audited: 61/100 schema-valid; ~5/24 schema-valid rows hand-checked had silent label errors -> labels never used"
+  },
+  {
+   "op": "localize 1.5k sources x 9 IN locales (v1)",
+   "rows_out": 2079,
+   "credits": 21,
+   "outcome": "897 kept after number check"
+  },
+  {
+   "op": "localize 10k sources x 10 IN locales (v2)",
+   "rows_out": 49600,
+   "credits": 496,
+   "outcome": "21,438 kept after number check (v2 'do'-verb fix)"
+  },
+  {
+   "op": "translate 8k digit-only sources x 7 new languages (or,as,ur,bho,ne,sd,ks)",
+   "rows_out": 27559,
+   "credits": 280,
+   "outcome": "26,375 kept"
+  },
+  {
+   "op": "localize 8k x IN:kok, IN:mai",
+   "rows_out": 8078,
+   "credits": 80,
+   "outcome": "7,628 kept"
+  },
+  {
+   "op": "localize 800 cue-heavy sources x 10 IN locales",
+   "rows_out": 8000,
+   "credits": 80,
+   "outcome": "7,455 kept"
+  },
+  {
+   "op": "Adaptive Data adapt pilot (prompt_rephrase), 500 rows",
+   "rows_out": 500,
+   "credits": 5,
+   "outcome": "rejected for training: rephrasings became formal instructions and changed meaning; platform grade B (7.3/10)"
+  },
+  {
+   "op": "localize 13.7k x 12 IN locales (10% sample)",
+   "rows_out": 16329,
+   "credits": 165,
+   "outcome": "15,297 kept"
+  },
+  {
+   "op": "translate 13.7k x 7 new languages (10% sample)",
+   "rows_out": 9779,
+   "credits": 96,
+   "outcome": "9,345 kept"
+  },
+  {
+   "op": "Responses API: hosted baselines + semantic judge (qwen3.5-397b, deepseek-v4-flash)",
+   "rows_out": null,
+   "credits": "~2-10",
+   "outcome": "baselines + judge"
+  }
+ ],
+ "credits": {
+  "granted": 1250,
+  "remaining_at_2026-11-29": 19.25
+ },
+ "verified_translated_rows_total": 87538,
+ "languages": {
+  "localize_IN": [
+   "hi",
+   "mr",
+   "bn",
+   "gu",
+   "ta",
+   "te",
+   "kn",
+   "pa",
+   "ml",
+   "en",
+   "kok",
+   "mai"
+  ],
+  "translate": [
+   "or",
+   "as",
+   "ur",
+   "bho",
+   "ne",
+   "sd",
+   "ks"
+  ],
+  "plus": "Hinglish / Romanised Hindi (generator)"
+ },
+ "releases_private_for_now": {
+  "hf_models": [
+   "Ritesist/VyaparParse-2B",
+   "Ritesist/VyaparParse-4B"
+  ],
+  "hf_dataset": "Ritesist/vyaparparse-kirana-orders",
+  "kaggle_models": [
+   "ritesh2006/vyaparparse-2b",
+   "ritesh2006/vyaparparse-4b"
+  ],
+  "kaggle_dataset": "ritesh2006/vyaparparse-kirana-orders"
+ }
+}

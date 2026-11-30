@@ -42,5 +42,14 @@
     "good_rows_kept": "98/100",
     "no_verdict": 0,
     "cost_usd_300_rows": 0.0144
+  },
+  "v3_judge_glm_brief_batched": {
+    "model": "glm-5.3-flash",
+    "batch_size": 20,
+    "brief_reasoning": true,
+    "planted_fakes_kept_out": "97/100",
+    "good_rows_kept": "99/100",
+    "no_verdict": 0,
+    "policy": "row kept only if two independent passes (different batch neighbours) both say faithful"
   }
 }
