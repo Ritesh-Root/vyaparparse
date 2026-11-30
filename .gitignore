@@ -8,3 +8,6 @@ data/raw/
 data/synth/
 build/
 eval/runs/cloud/runs_stale_*
+data/splits/*_train.jsonl
+data/splits/*_train_4b.jsonl
+data/splits/*_val.jsonl
