@@ -32,11 +32,39 @@ def lang_family(code):
     return code.split("-")[0]  # hi-Deva-IN -> hi ; or -> or
 
 
+# Unicode blocks of each language's expected script(s). A translated row must actually be written in that script
+# (failed translations sometimes come back as untouched Romanised Hinglish with a non-Latin language tag).
+SCRIPT_RANGES = {
+    "deva": [(0x0900, 0x097F)], "beng": [(0x0980, 0x09FF)], "guru": [(0x0A00, 0x0A7F)], "gujr": [(0x0A80, 0x0AFF)],
+    "orya": [(0x0B00, 0x0B7F)], "taml": [(0x0B80, 0x0BFF)], "telu": [(0x0C00, 0x0C7F)], "knda": [(0x0C80, 0x0CFF)],
+    "mlym": [(0x0D00, 0x0D7F)], "arab": [(0x0600, 0x06FF), (0x0750, 0x077F), (0xFB50, 0xFDFF), (0xFE70, 0xFEFF)],
+}
+LANG_SCRIPTS = {"hi": ["deva"], "mr": ["deva"], "mai": ["deva"], "kok": ["deva"], "ne": ["deva"], "bho": ["deva"],
+                "bn": ["beng"], "as": ["beng"], "gu": ["gujr"], "pa": ["guru"], "ta": ["taml"], "te": ["telu"], "kn": ["knda"],
+                "ml": ["mlym"], "or": ["orya"], "ur": ["arab"], "sd": ["arab"], "ks": ["arab", "deva"]}
+
+
+def in_expected_script(text, lang):
+    """True if >=50% of the letters are in the language's script(s). Latin-script langs (en) always pass."""
+    scripts = LANG_SCRIPTS.get(lang)
+    if not scripts:
+        return True
+    letters = [ch for ch in text if ch.isalpha()]
+    if not letters:
+        return False
+    ranges = [r for sc in scripts for r in SCRIPT_RANGES[sc]]
+    hit = sum(1 for ch in letters if any(a <= ord(ch) <= b for a, b in ranges))
+    return hit / len(letters) >= 0.5
+
+
 def main():
     judged = []
     for f in sorted(glob.glob(str(ROOT / "data/synth/judged_*.jsonl"))):
         judged += [json.loads(l) for l in open(f)]
     ok = [r for r in judged if r.get("judge", {}).get("faithful") is True]
+    wrong_script = [r for r in ok if not in_expected_script(r["prompt"], lang_family(r["lang"]))]
+    ok = [r for r in ok if in_expected_script(r["prompt"], lang_family(r["lang"]))]
+    print("dropped (not in the language's script):", len(wrong_script), Counter(lang_family(r["lang"]) for r in wrong_script).most_common(8))
     print("judged", len(judged), "faithful", len(ok), Counter(str(r.get("judge", {}).get("faithful")) for r in judged))
     by_lang = defaultdict(list)
     for r in ok:

@@ -288,67 +288,79 @@
   {
    "op": "invent pilot (Invent a Dataset)",
    "rows_out": 100,
-   "credits": 10,
-   "outcome": "audited: 61/100 schema-valid; ~5/24 schema-valid rows hand-checked had silent label errors -> labels never used"
+   "credits": 10.0,
+   "outcome": "audited: 61/100 schema-valid; ~5/24 schema-valid rows hand-checked had silent label errors -> labels never used",
+   "credits_estimated": 10
   },
   {
    "op": "localize 1.5k sources x 9 IN locales (v1)",
    "rows_out": 2079,
-   "credits": 21,
-   "outcome": "897 kept after number check"
+   "credits": 20.79,
+   "outcome": "897 kept after number check",
+   "credits_estimated": 21
   },
   {
    "op": "localize 10k sources x 10 IN locales (v2)",
    "rows_out": 49600,
-   "credits": 496,
-   "outcome": "21,438 kept after number check (v2 'do'-verb fix)"
+   "credits": 496.0,
+   "outcome": "21,438 kept after number check (v2 'do'-verb fix)",
+   "credits_estimated": 496
   },
   {
    "op": "translate 8k digit-only sources x 7 new languages (or,as,ur,bho,ne,sd,ks)",
    "rows_out": 27559,
-   "credits": 280,
-   "outcome": "26,375 kept"
+   "credits": 275.59,
+   "outcome": "26,375 kept",
+   "credits_estimated": 280
   },
   {
    "op": "localize 8k x IN:kok, IN:mai",
    "rows_out": 8078,
-   "credits": 80,
-   "outcome": "7,628 kept"
+   "credits": 80.78,
+   "outcome": "7,628 kept",
+   "credits_estimated": 80
   },
   {
    "op": "localize 800 cue-heavy sources x 10 IN locales",
    "rows_out": 8000,
-   "credits": 80,
-   "outcome": "7,455 kept"
+   "credits": 80.0,
+   "outcome": "7,455 kept",
+   "credits_estimated": 80
   },
   {
    "op": "Adaptive Data adapt pilot (prompt_rephrase), 500 rows",
    "rows_out": 500,
-   "credits": 5,
-   "outcome": "rejected for training: rephrasings became formal instructions and changed meaning; platform grade B (7.3/10)"
+   "credits": 5.0,
+   "outcome": "rejected for training: rephrasings became formal instructions and changed meaning; platform grade B (7.3/10)",
+   "credits_estimated": 5
   },
   {
    "op": "localize 13.7k x 12 IN locales (10% sample)",
    "rows_out": 16329,
-   "credits": 165,
-   "outcome": "15,297 kept"
+   "credits": 163.29,
+   "outcome": "15,297 kept",
+   "credits_estimated": 165
   },
   {
    "op": "translate 13.7k x 7 new languages (10% sample)",
    "rows_out": 9779,
-   "credits": 96,
-   "outcome": "9,345 kept"
+   "credits": 97.79,
+   "outcome": "9,345 kept",
+   "credits_estimated": 96
   },
   {
    "op": "Responses API: hosted baselines + semantic judge (qwen3.5-397b, deepseek-v4-flash)",
    "rows_out": null,
-   "credits": "~2-10",
+   "credits": "remainder (~1.5)",
    "outcome": "baselines + judge"
   }
  ],
  "credits": {
   "granted": 1250,
-  "remaining_at_2026-11-29": 19.25
+  "remaining_at_2026-11-29": 19.25,
+  "data_ops_billed": 1229.24,
+  "responses_api_and_rounding": 1.51,
+  "note": "billed on actual output rows; estimates were slightly higher and the difference was refunded"
  },
  "verified_translated_rows_total": 87538,
  "languages": {
@@ -388,5 +400,12 @@
    "ritesh2006/vyaparparse-4b"
   ],
   "kaggle_dataset": "ritesh2006/vyaparparse-kirana-orders"
+ },
+ "v3_judge": {
+  "candidates": 24700,
+  "per_language": 1300,
+  "languages": 19,
+  "script_check_drops_candidates": 917,
+  "judge": "glm-5.3-flash, batch 20, brief reasoning, two independent passes, keep only if both say faithful"
  }
 }
