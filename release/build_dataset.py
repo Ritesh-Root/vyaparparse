@@ -16,6 +16,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from vyapar.spec import CATALOG, SCHEMA, SYSTEM_PROMPT  # noqa: E402
+sys.path.insert(0, str(ROOT / "release"))
+from mask_phones import mask  # noqa: E402  (never publish live phone numbers)
 
 OUT = ROOT / "release/dataset"
 OUT.mkdir(parents=True, exist_ok=True)
@@ -23,11 +25,11 @@ OUT.mkdir(parents=True, exist_ok=True)
 lang_of = {}
 for line in open(ROOT / "data/synth/loc404_verified.jsonl"):
     r = json.loads(line)
-    lang_of[r["prompt"].strip()] = r["lang"]
+    lang_of[mask(r["prompt"].strip())] = r["lang"]
 
 
 def row(message, completion):
-    m = message.strip()
+    m = mask(message.strip())
     lang = lang_of.get(m, "hinglish-roman")
     return {"message": m, "order": json.loads(completion), "language": lang,
             "source": "adaption-localized-verified" if lang != "hinglish-roman" else "synthetic-by-construction"}
@@ -43,7 +45,7 @@ def write(name, rows):
 for split, src in [("train", "v2_train"), ("validation", "v2_val")]:
     write(f"{split}.jsonl", [row(r["message"], r["completion"]) for r in map(json.loads, open(ROOT / f"data/splits/{src}.jsonl"))])
 
-write("localized_verified.jsonl", [{"message": r["prompt"].strip(), "order": json.loads(r["completion"]), "language": r["lang"],
+write("localized_verified.jsonl", [{"message": mask(r["prompt"].strip()), "order": json.loads(r["completion"]), "language": r["lang"],
                                     "source": "adaption-localized-verified"}
                                    for r in map(json.loads, open(ROOT / "data/synth/loc404_verified.jsonl"))])
 for name, src in [("test_set_1.jsonl", "eval/testset.jsonl"), ("test_set_2_blind.jsonl", "eval/testset_v2.jsonl")]:

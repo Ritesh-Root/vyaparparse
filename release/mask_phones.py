@@ -46,6 +46,7 @@ if __name__ == "__main__":
     files = subprocess.run(["git", "ls-files", "*.jsonl", "*.csv", "*.json"], cwd=ROOT,
                            capture_output=True, text=True, check=True).stdout.split()
     files += [str(p.relative_to(ROOT)) for p in (ROOT / "data/splits").glob("*.jsonl") if p.is_file()]
+    files += [str(p.relative_to(ROOT)) for p in (ROOT / "data/synth").glob("*.jsonl") if p.is_file()]
     changed = 0
     for f in sorted(set(files)):
         p = ROOT / f
