@@ -263,7 +263,20 @@ We used Invent a Dataset, localize and translate, Adaptive Data (`prompt_rephras
 
 Win rate is AutoScientist's own score for a run (`best_win_rate`), computed by the platform and separate from our test sets. If, as we read it, it compares the tuned model with its base, the 4B win rate is lower because the untrained 4B is already much stronger at this task (68.3% vs. 13.9% on Test Set 1), so there is less room to win. Run ids and full hyperparameters for v2 are in [`train/runs.jsonl`](train/runs.jsonl).
 
-**Visualize** is a web-app feature with no API, so nothing in this repo calls it. `data/make_visualize_csv.py` writes the training set as a flat CSV (`data/splits/v3_visualize.csv`: message, gold order, language, script, item count, action, cue, source) that we load into Visualize to show language, script, action and cue coverage. Visualize describes the data; it did not create or change any label. Screenshots: {{VISUALIZE_SCREENSHOTS}}
+**Visualize** is a web-app feature with no API, so nothing in this repo calls it. `data/make_visualize_csv.py` writes the training set as a flat CSV (`data/splits/v3_visualize.csv`: message, gold order, language, script, item count, action, cue, source) that we load into Visualize to show language, script, action and cue coverage. Visualize describes the data; it did not create or change any label. Screenshots:
+
+Charts made with Adaption Visualize from `data/splits/v3_visualize.csv`, a flat export of the v3.1 training set (37,748 rows). Visualize analysed a 5,000-row sample of the upload, so counts are per 5,000; the shares match the full file (Hinglish is 78% of both). Visualize describes the data; it did not create or edit any label.
+
+- **Languages** ([chart](docs/submission/visualize/01_language_coverage.png)): 20 language labels. Hinglish has 3,916 of 5,000 sampled rows; each of the other 19 languages has 42 to 71.
+- **Scripts** ([chart](docs/submission/visualize/02_script_by_language.png)): 18 of the 19 non-Hinglish languages have at least 85% of rows in one native script. Hinglish is 53% mixed Devanagari+Latin, 47% Latin.
+- **Actions** ([chart](docs/submission/visualize/03_action_mix.png)): new_order 69.8%, add_items 14.1%, cancel_order 0.4%, the other three 15.7%.
+- **Cues** ([chart](docs/submission/visualize/04_cue_coverage_by_language.png)): 37.3% of rows carry a delivery, timing or payment cue; every language has some (Kashmiri lowest at 16.7%, Punjabi highest at 50.7%).
+- **Source** ([chart](docs/submission/visualize/05_source_by_language.png)): all Hinglish rows come from our generator; all rows in the other 19 languages are Adaption localize/translate output that passed our checks.
+- **Results** ([chart](docs/submission/visualize/06_base_vs_finetuned.png)): exact match by model and test set, from `docs/submission/visualize/eval_exact_match.csv`.
+- Dataset overview: [docs/submission/visualize/00_dataset_overview.png.](docs/submission/visualize/00_dataset_overview.png.) Visualize's own text answers, word for word: [docs/submission/visualize/notes.md.](docs/submission/visualize/notes.md.)
+
+![Rows per language (Adaption Visualize)]([chart](docs/submission/visualize/01_language_coverage.png))
+![Source by language (Adaption Visualize)]([chart](docs/submission/visualize/05_source_by_language.png))
 
 ---
 

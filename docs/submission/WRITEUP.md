@@ -139,7 +139,20 @@ The model cards state the limits. The catalog is fixed at 44 SKUs; a new catalog
 
 The 4B win rate is lower likely because its untrained base is already much stronger (68.3% vs 13.9% EM on Test Set 1).
 
-**Visualize** runs in the Adaption web app, not the API, so its evidence is screenshots: {{VISUALIZE_SCREENSHOTS}}.
+**Visualize** runs in the Adaption web app, not the API, so its evidence is screenshots:
+
+Charts made with Adaption Visualize from `data/splits/v3_visualize.csv`, a flat export of the v3.1 training set (37,748 rows). Visualize analysed a 5,000-row sample of the upload, so counts are per 5,000; the shares match the full file (Hinglish is 78% of both). Visualize describes the data; it did not create or edit any label.
+
+- **Languages** ([chart](visualize/01_language_coverage.png)): 20 language labels. Hinglish has 3,916 of 5,000 sampled rows; each of the other 19 languages has 42 to 71.
+- **Scripts** ([chart](visualize/02_script_by_language.png)): 18 of the 19 non-Hinglish languages have at least 85% of rows in one native script. Hinglish is 53% mixed Devanagari+Latin, 47% Latin.
+- **Actions** ([chart](visualize/03_action_mix.png)): new_order 69.8%, add_items 14.1%, cancel_order 0.4%, the other three 15.7%.
+- **Cues** ([chart](visualize/04_cue_coverage_by_language.png)): 37.3% of rows carry a delivery, timing or payment cue; every language has some (Kashmiri lowest at 16.7%, Punjabi highest at 50.7%).
+- **Source** ([chart](visualize/05_source_by_language.png)): all Hinglish rows come from our generator; all rows in the other 19 languages are Adaption localize/translate output that passed our checks.
+- **Results** ([chart](visualize/06_base_vs_finetuned.png)): exact match by model and test set, from `docs/submission/visualize/eval_exact_match.csv`.
+- Dataset overview: [visualize/00_dataset_overview.png.](visualize/00_dataset_overview.png.) Visualize's own text answers, word for word: [visualize/notes.md.](visualize/notes.md.)
+
+![Rows per language (Adaption Visualize)]([chart](visualize/01_language_coverage.png))
+![Source by language (Adaption Visualize)]([chart](visualize/05_source_by_language.png))
 
 ## 5. Open release quality
 

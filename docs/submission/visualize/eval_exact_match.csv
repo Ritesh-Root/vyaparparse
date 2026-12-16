@@ -1,0 +1,11 @@
+model,size,kind,test_set,exact_match_pct
+Qwen3.5-2B (untrained),2B,untrained base,Test Set 1,13.9
+Qwen3.5-2B (untrained),2B,untrained base,Test Set 2,9.8
+VyaparParse-2B v2,2B,fine-tuned with AutoScientist,Test Set 1,90.1
+VyaparParse-2B v2,2B,fine-tuned with AutoScientist,Test Set 2,91.2
+Qwen3.5-4B (untrained),4B,untrained base,Test Set 1,68.3
+Qwen3.5-4B (untrained),4B,untrained base,Test Set 2,58.8
+VyaparParse-4B v2,4B,fine-tuned with AutoScientist,Test Set 1,98.0
+VyaparParse-4B v2,4B,fine-tuned with AutoScientist,Test Set 2,93.1
+qwen3.5-397b,hosted,hosted frontier (API),Test Set 1,91.1
+qwen3.5-397b,hosted,hosted frontier (API),Test Set 2,90.2
