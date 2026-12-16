@@ -215,7 +215,7 @@ DISTRACTORS = ["flat {f} mein", "mera number {p}", "room {r} se", "pichli baar {
 
 
 def distractor(rng):
-    return rng.choice(DISTRACTORS).format(f=rng.randint(101, 904), p="9" + "".join(rng.choice("0123456789") for _ in range(9)),
+    return rng.choice(DISTRACTORS).format(f=rng.randint(101, 904), p=rng.choice(["9876543210", "9822012345"]),
                                           r=rng.randint(1, 40), k=rng.choice([2, 3, 5, 10]), x=rng.choice([45, 60, 120, 450, 1200]),
                                           g=rng.choice([4, 6, 10]))
 

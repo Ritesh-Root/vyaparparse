@@ -52,7 +52,7 @@ v3 raised the 2B silver score by 8.9 points but lost 9 to 10 points on the hand-
 
 | Hosted model (Adaption Responses API) | TS1 EM | TS2 EM | Schema-valid (TS1) | API cost, TS1 run |
 |---|---|---|---|---|
-| deepseek-v4-flash | 97.0% | {{HOSTED_DEEPSEEK_T2_EM}} | 100.0% | $0.005 |
+| deepseek-v4-flash | 97.0% | not run (model no longer served by the Adaption API on 17 Dec) | 100.0% | $0.005 |
 | qwen3.5-397b | 91.1% | 90.2% | 93.1% | $0.651 |
 
 Our claim is narrower. A phone-size 2B model and a server-size 4B model that the shop owns reach the same accuracy band on this task (90 to 98% EM), run offline, and have no per-message API fee. Gaps of a point or two between models here are one or two cases and are not meaningful.

@@ -49,5 +49,5 @@ Each row: `message` (customer text), `order` (gold JSON), `language`, `source`. 
 
 ## Limitations
 
-Synthetic and machine-translated; not real customer data. The fixed 44-item catalog does not cover every kirana product. Translations that kept
+Synthetic and machine-translated; not real customer data. Phone numbers in messages are fixed dummy numbers (9876543210, 9822012345), not real subscribers. The fixed 44-item catalog does not cover every kirana product. Translations that kept
 every number can still lose a non-numeric cue (e.g. a delivery request).

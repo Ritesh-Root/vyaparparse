@@ -22,7 +22,7 @@ The judges score "technical implementation and use of Adaptive Data, AutoScienti
 2. **Make the CSV:**
 
    ```bash
-   cd /Users/ritesh/code/vyaparparse
+   cd vyaparparse
    uv run python data/make_visualize_csv.py
    head -3 data/splits/v3_visualize.csv
    ```

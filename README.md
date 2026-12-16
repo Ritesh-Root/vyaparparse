@@ -78,7 +78,7 @@ All numbers below come from `eval/runs/cloud_keep/*.score.json` (our models and 
 | **VyaparParse-2B v2** (released) | own weights, offline | **90.1%** | **91.2%** |
 | **VyaparParse-4B v2** (released) | own weights, offline | **98.0%** | **93.1%** |
 | qwen3.5-397b | hosted API | 91.1% | 90.2% |
-| deepseek-v4-flash | hosted API | 97.0% | {{HOSTED_DEEPSEEK_T2_EM}} |
+| deepseek-v4-flash | hosted API | 97.0% | not run (model withdrawn) |
 
 **Improvement over the same-size untrained base:**
 
@@ -89,7 +89,7 @@ All numbers below come from `eval/runs/cloud_keep/*.score.json` (our models and 
 
 **How to read this.**
 
-- VyaparParse does not beat frontier models in general. deepseek-v4-flash scores 97.0% on Test Set 1, above VyaparParse-2B (90.1%) and one case below VyaparParse-4B (98.0%). Its Test Set 2 run is still pending.
+- VyaparParse does not beat frontier models in general. deepseek-v4-flash scores 97.0% on Test Set 1, above VyaparParse-2B (90.1%) and one case below VyaparParse-4B (98.0%). We could not score it on Test Set 2: by the time we ran that set (17 Dec 2026), the Adaption API returned "Model not found" for deepseek-v4-flash.
 - The claim is narrower: a small model you own reaches frontier-level accuracy on this one task, offline, with no per-message API cost.
 - On Test Set 2 the 2B model (91.2%) is level with qwen3.5-397b (90.2%), a hosted model far larger than it. The two are one case apart. Some of qwen3.5-397b's misses are output-format failures rather than misreadings: only 93.1% (Test Set 1) and 92.2% (Test Set 2) of its outputs were schema-valid.
 - With 101 and 102 cases, one case is about 1 point. Treat gaps of one or two cases as ties.
@@ -124,7 +124,6 @@ All numbers below come from `eval/runs/cloud_keep/*.score.json` (our models and 
 | VyaparParse-2B v2 | 91.2% | 0.949 | 99.7% | 99.0% | none |
 | VyaparParse-4B v2 | 93.1% | 0.975 | 100.0% | 100.0% | none |
 | qwen3.5-397b (hosted) | 90.2% | 0.962 | 99.5% | 92.2% | $0.662 |
-| deepseek-v4-flash (hosted) | {{HOSTED_DEEPSEEK_T2_EM}} | {{HOSTED_DEEPSEEK_T2_F1}} | {{HOSTED_DEEPSEEK_T2_NULL}} | {{HOSTED_DEEPSEEK_T2_SCHEMA}} | {{HOSTED_DEEPSEEK_T2_COST}} |
 
 "none" means there is no per-message API fee. You still pay for your own hardware.
 
