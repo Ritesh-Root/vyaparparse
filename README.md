@@ -282,8 +282,6 @@ Charts made with Adaption Visualize from `data/splits/v3_visualize.csv`, a flat 
 
 ## Models and data
 
-The repos are **private until release**.
-
 | What | Hugging Face | Kaggle |
 |---|---|---|
 | VyaparParse-2B | [Ritesist/VyaparParse-2B](https://huggingface.co/Ritesist/VyaparParse-2B) | [ritesh2006/vyaparparse-2b](https://www.kaggle.com/models/ritesh2006/vyaparparse-2b) |

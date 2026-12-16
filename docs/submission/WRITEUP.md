@@ -14,7 +14,7 @@ VyaparParse turns messy WhatsApp orders to Indian kirana shops, written in Hingl
 | Kaggle model, 2B | `ritesh2006/vyaparparse-2b` | https://www.kaggle.com/models/ritesh2006/vyaparparse-2b |
 | Kaggle model, 4B | `ritesh2006/vyaparparse-4b` | https://www.kaggle.com/models/ritesh2006/vyaparparse-4b |
 | Kaggle dataset | `ritesh2006/vyaparparse-kirana-orders` | https://www.kaggle.com/datasets/ritesh2006/vyaparparse-kirana-orders |
-| Kaggle evaluation notebook | – | https://www.kaggle.com/code/ritesh2006/vyaparparse-eval-run |
+| Evaluation code (runs as a Kaggle GPU kernel) | – | https://github.com/Ritesh-Root/vyaparparse/blob/master/cloud/kaggle_eval.py |
 | Project repository | `Ritesh-Root/vyaparparse` | https://github.com/Ritesh-Root/vyaparparse |
 | Supporting resources | README with full results and reproduce steps; this write-up | https://github.com/Ritesh-Root/vyaparparse#readme · https://github.com/Ritesh-Root/vyaparparse/blob/master/docs/submission/WRITEUP.md |
 
