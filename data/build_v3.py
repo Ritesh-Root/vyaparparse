@@ -15,6 +15,7 @@ Outputs
 
 import glob
 import json
+import os
 import random
 import sys
 from collections import Counter, defaultdict
@@ -57,6 +58,16 @@ def in_expected_script(text, lang):
     return hit / len(letters) >= 0.5
 
 
+def canon(s):
+    return json.dumps(json.loads(s) if isinstance(s, str) else s, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+
+
+def generic(g):
+    """An order with no items, no unmatched products and no cues (bare not_an_order / cancel_order). Many unrelated
+    messages share this exact gold, so holding it out by gold string would delete the whole class from training."""
+    return not g["items"] and not g["unmatched"] and all(g.get(k) is None for k in ("customer_name", "fulfilment", "when", "payment"))
+
+
 def main():
     judged = []
     for f in sorted(glob.glob(str(ROOT / "data/synth/judged_*.jsonl"))):
@@ -70,25 +81,30 @@ def main():
     for r in ok:
         by_lang[lang_family(r["lang"])].append(r)
 
-    # silver: pick held-out source orders (gold string) per language
-    held_gold = set()
-    silver = []
-    for lang in sorted(by_lang):
-        rs = by_lang[lang][:]
-        rng.shuffle(rs)
-        for r in rs:
-            if sum(1 for s in silver if s["bucket"] == lang) >= SILVER_PER_LANG:
-                break
-            if r["completion"] in held_gold:
-                continue
-            held_gold.add(r["completion"])
-            silver.append({"id": f"s{len(silver):04d}", "bucket": lang, "text": r["prompt"], "gold": json.loads(r["completion"])})
+    # silver: held-out source orders (canonical gold) per language. Generic golds are never held out (see generic()).
+    silver_path = ROOT / "eval/testset_silver.jsonl"
+    if os.environ.get("REUSE_SILVER") and silver_path.exists():  # keep the already 2nd-pass-verified silver rows
+        silver = [s for s in map(json.loads, open(silver_path)) if not generic(s["gold"])]
+        held_gold = {canon(s["gold"]) for s in silver}
+    else:
+        held_gold, silver = set(), []
+        for lang in sorted(by_lang):
+            rs = by_lang[lang][:]
+            rng.shuffle(rs)
+            for r in rs:
+                if sum(1 for s in silver if s["bucket"] == lang) >= SILVER_PER_LANG:
+                    break
+                g = json.loads(r["completion"])
+                if generic(g) or canon(g) in held_gold:
+                    continue
+                held_gold.add(canon(g))
+                silver.append({"id": f"s{len(silver):04d}", "bucket": lang, "text": r["prompt"], "gold": g})
 
     # multilingual train pool: everything whose source order is not held out
     per_lang = N_MULTI // len(by_lang)
     multi = []
     for lang in sorted(by_lang):
-        rs = [r for r in by_lang[lang] if r["completion"] not in held_gold]
+        rs = [r for r in by_lang[lang] if canon(r["completion"]) not in held_gold]
         rng.shuffle(rs)
         multi += rs[:per_lang]
 
@@ -97,7 +113,7 @@ def main():
     for f in ["data/synth/synth_606.jsonl", "data/synth/synth_505.jsonl"]:
         for l in open(ROOT / f):
             r = json.loads(l)
-            if json.dumps(json.loads(r["completion"]), ensure_ascii=False, separators=(",", ":")) in held_gold or r["completion"] in held_gold:
+            if canon(r["completion"]) in held_gold:
                 continue
             hing.append(r)
     rng.shuffle(hing)
@@ -121,6 +137,9 @@ def main():
             f.write(json.dumps(s, ensure_ascii=False) + "\n")
     print("train", len(train), "val", len(val), "silver", len(silver), "languages", len(by_lang))
     print("train langs", Counter(lang_family(r["lang"]) for r in train).most_common())
+    acts = Counter(json.loads(r["completion"])["action"] for r in train)
+    print("train actions", dict(acts))
+    assert all(acts[a] > 0 for a in ("new_order", "add_items", "remove_items", "update_items", "cancel_order", "not_an_order")), "an action class is missing from training"
 
 
 if __name__ == "__main__":

@@ -56,9 +56,9 @@ Reading them correctly needs local knowledge that general models often miss:
 
 A shop owner needs the order right, not just valid-looking JSON. The untrained Qwen3.5-2B produced schema-valid JSON 92.1% of the time on Test Set 1, but the whole order was correct only 13.9% of the time.
 
-**Why a small owned model.** Large hosted models already do this task well (see Results). VyaparParse shows that a 2B model (phone-class size) and a 4B model (single small GPU or server) can reach similar accuracy on this task, run offline, keep customer messages on the device, and pay no per-message API fee. On-device latency has not been measured yet: {{ON_DEVICE_LATENCY}}.
+**Why a small owned model.** Large hosted models already do this task well (see Results). VyaparParse shows that a 2B model (phone-class size) and a 4B model (single small GPU or server) can reach similar accuracy on this task, run offline, keep customer messages on the device, and pay no per-message API fee. We have not measured latency or memory on a real phone yet.
 
-**Languages.** The released v2 models are trained on Hinglish/Romanised Hindi plus 10 Indian locales (hi, mr, bn, gu, ta, te, kn, pa, ml, en-IN). The v3 training mix extends this to 19 languages by adding Konkani, Maithili, Odia, Assamese, Urdu, Bhojpuri, Nepali, Sindhi and Kashmiri. v3 results are pending.
+**Languages.** The released v2 models are trained on Hinglish/Romanised Hindi plus 10 Indian locales (hi, mr, bn, gu, ta, te, kn, pa, ml, en-IN). The v3 experiment extends training to 19 languages by adding Konkani, Maithili, Odia, Assamese, Urdu, Bhojpuri, Nepali, Sindhi and Kashmiri; see [v3: 19 languages](#v3-19-languages).
 
 ---
 
@@ -70,17 +70,15 @@ All numbers below come from `eval/runs/cloud_keep/*.score.json` (our models and 
 
 ### Headline: exact match
 
-| Model | How it runs | Test Set 1 EM (101 cases) | Test Set 2 EM (102 cases, blind examples) | Multilingual silver EM |
-|---|---|---|---|---|
-| Qwen3.5-2B, untrained | own weights, offline | 13.9% | 9.8% | {{BASE_2B_SILVER_EM}} |
-| Qwen3.5-4B, untrained | own weights, offline | 68.3% | 58.8% | {{BASE_4B_SILVER_EM}} |
-| VyaparParse-2B v1 | own weights, offline | 88.1% | 80.4% | n/a |
-| **VyaparParse-2B v2** (released) | own weights, offline | **90.1%** | **91.2%** | {{V2_2B_SILVER_EM}} |
-| **VyaparParse-4B v2** (released) | own weights, offline | **98.0%** | **93.1%** | {{V2_4B_SILVER_EM}} |
-| VyaparParse-2B v3 (pending) | own weights, offline | {{V3_2B_T1_EM}} | {{V3_2B_T2_EM}} | {{V3_2B_SILVER_EM}} |
-| VyaparParse-4B v3 (pending) | own weights, offline | {{V3_4B_T1_EM}} | {{V3_4B_T2_EM}} | {{V3_4B_SILVER_EM}} |
-| qwen3.5-397b | hosted API | 91.1% | 90.2% | {{HOSTED_QWEN_SILVER_EM}} |
-| deepseek-v4-flash | hosted API | 97.0% | {{HOSTED_DEEPSEEK_T2_EM}} | {{HOSTED_DEEPSEEK_SILVER_EM}} |
+| Model | How it runs | Test Set 1 EM (101 cases) | Test Set 2 EM (102 cases, blind examples) |
+|---|---|---|---|
+| Qwen3.5-2B, untrained | own weights, offline | 13.9% | 9.8% |
+| Qwen3.5-4B, untrained | own weights, offline | 68.3% | 58.8% |
+| VyaparParse-2B v1 | own weights, offline | 88.1% | 80.4% |
+| **VyaparParse-2B v2** (released) | own weights, offline | **90.1%** | **91.2%** |
+| **VyaparParse-4B v2** (released) | own weights, offline | **98.0%** | **93.1%** |
+| qwen3.5-397b | hosted API | 91.1% | 90.2% |
+| deepseek-v4-flash | hosted API | 97.0% | {{HOSTED_DEEPSEEK_T2_EM}} |
 
 **Improvement over the same-size untrained base:**
 
@@ -88,8 +86,6 @@ All numbers below come from `eval/runs/cloud_keep/*.score.json` (our models and 
 |---|---|---|
 | 2B v2 | 13.9% -> 90.1% (+76.2 points) | 9.8% -> 91.2% (+81.4 points) |
 | 4B v2 | 68.3% -> 98.0% (+29.7 points) | 58.8% -> 93.1% (+34.3 points) |
-| 2B v3 (pending) | 13.9% -> {{V3_2B_T1_EM}} ({{V3_2B_T1_DELTA}}) | 9.8% -> {{V3_2B_T2_EM}} ({{V3_2B_T2_DELTA}}) |
-| 4B v3 (pending) | 68.3% -> {{V3_4B_T1_EM}} ({{V3_4B_T1_DELTA}}) | 58.8% -> {{V3_4B_T2_EM}} ({{V3_4B_T2_DELTA}}) |
 
 **How to read this.**
 
@@ -115,8 +111,6 @@ All numbers below come from `eval/runs/cloud_keep/*.score.json` (our models and 
 | VyaparParse-2B v1 | 88.1% | 0.956 | 99.5% | 100.0% | none |
 | VyaparParse-2B v2 | 90.1% | 0.962 | 99.5% | 100.0% | none |
 | VyaparParse-4B v2 | 98.0% | 1.000 | 100.0% | 100.0% | none |
-| VyaparParse-2B v3 (pending) | {{V3_2B_T1_EM}} | {{V3_2B_T1_F1}} | {{V3_2B_T1_NULL}} | {{V3_2B_T1_SCHEMA}} | none |
-| VyaparParse-4B v3 (pending) | {{V3_4B_T1_EM}} | {{V3_4B_T1_F1}} | {{V3_4B_T1_NULL}} | {{V3_4B_T1_SCHEMA}} | none |
 | qwen3.5-397b (hosted) | 91.1% | 0.961 | 99.7% | 93.1% | $0.651 |
 | deepseek-v4-flash (hosted) | 97.0% | 1.000 | 99.5% | 100.0% | $0.005 |
 
@@ -129,8 +123,6 @@ All numbers below come from `eval/runs/cloud_keep/*.score.json` (our models and 
 | VyaparParse-2B v1 | 80.4% | 0.895 | 99.2% | 100.0% | none |
 | VyaparParse-2B v2 | 91.2% | 0.949 | 99.7% | 99.0% | none |
 | VyaparParse-4B v2 | 93.1% | 0.975 | 100.0% | 100.0% | none |
-| VyaparParse-2B v3 (pending) | {{V3_2B_T2_EM}} | {{V3_2B_T2_F1}} | {{V3_2B_T2_NULL}} | {{V3_2B_T2_SCHEMA}} | none |
-| VyaparParse-4B v3 (pending) | {{V3_4B_T2_EM}} | {{V3_4B_T2_F1}} | {{V3_4B_T2_NULL}} | {{V3_4B_T2_SCHEMA}} | none |
 | qwen3.5-397b (hosted) | 90.2% | 0.962 | 99.5% | 92.2% | $0.662 |
 | deepseek-v4-flash (hosted) | {{HOSTED_DEEPSEEK_T2_EM}} | {{HOSTED_DEEPSEEK_T2_F1}} | {{HOSTED_DEEPSEEK_T2_NULL}} | {{HOSTED_DEEPSEEK_T2_SCHEMA}} | {{HOSTED_DEEPSEEK_T2_COST}} |
 
@@ -139,7 +131,7 @@ All numbers below come from `eval/runs/cloud_keep/*.score.json` (our models and 
 <details>
 <summary>Test Set 2 exact match by category</summary>
 
-Some categories have only 4 to 8 cases, so one case moves the score by 12.5 to 25 points. v3 by category: {{V3_T2_CATEGORY_TABLE}}.
+Some categories have only 4 to 8 cases, so one case moves the score by 12.5 to 25 points.
 
 | Category (cases) | What it tests | 2B untrained | 4B untrained | 2B v1 | 2B v2 | 4B v2 |
 |---|---|---|---|---|---|---|
@@ -159,6 +151,20 @@ Some categories have only 4 to 8 cases, so one case moves the score by 12.5 to 2
 
 </details>
 
+### v3: 19 languages
+
+v3 trains on 19 languages: v2's 10 locales plus Konkani, Maithili, Odia, Assamese, Urdu, Bhojpuri, Nepali, Sindhi and Kashmiri. Every multilingual training row passed the number check and the judge. The hand-written test sets are mostly Hinglish and English, so v3 is also scored on the 707-row multilingual silver set (see [About the test sets](#about-the-test-sets)). v3 is an experiment; the released models are v2. Score files: `eval/runs/cloud_v3/` (Test Sets 1 and 2) and `eval/runs/silver707/` (silver).
+
+| Model | Test Set 1 EM | Test Set 2 EM | Silver EM (707 rows, 19 languages) |
+|---|---|---|---|
+| VyaparParse-2B v2 (released) | 90.1% | 91.2% | 78.4% |
+| VyaparParse-2B v3 | 80.2% | 82.4% | 87.3% |
+| VyaparParse-4B v3 | 85.1% | 85.3% | 94.6% |
+
+v3 raised the 2B model's silver EM from 78.4% to 87.3%, but lost 9 to 10 points on both hand-written sets. Most of that loss comes from `not_order`: both v3 models scored 0% there on both test sets, where v2 scored 100%. `modify`, which includes cancels, also dropped (Test Set 2: 100% to 83%). The cause was a bug in our split builder. To keep silver orders out of training, `data/build_v3.py` removed every training row whose gold JSON matched a silver row's gold. A bare non-order or cancel has the same gold JSON for every message (no items, no cues), so this removed every `not_an_order` and `cancel_order` row from v3's training set.
+
+v3.1 fixes the builder. Orders with no items and no cues are never held out by gold; golds are compared in canonical form; and the build now fails if any of the six actions is missing. v3.1 trains on 37,748 rows (3,168 `not_an_order`, 144 `cancel_order`) with zero gold or text overlap with the silver set. The v3.1 runs are training on AutoScientist now (`train/v31_pipeline.sh`).
+
 ### About the test sets
 
 Both test sets are hand-written and frozen. Their sha256 hashes are in [`eval/FROZEN.md`](eval/FROZEN.md):
@@ -172,7 +178,7 @@ Check them with `shasum -a 256 eval/testset*.jsonl`.
 
 No test case is used as training data, and the generator drops near-copies of test messages (see Leak control). The tests did shape the work, though. The v2 prompt rules and generator rules were written after we had seen v1's results on Test Set 1, so Test Set 1 is not blind for v2 and later models. Test Set 2's examples were locked before those rules existed. The same person wrote both test sets and the generator, and the Test Set 2 categories were known when the v2 rules were written. Read Test Set 2 as **blind examples with pre-declared categories**, not as a fully independent benchmark.
 
-The **multilingual silver set** (`eval/testset_silver.jsonl`, built by `data/build_v3.py`) holds up to 40 rows per language, {{SILVER_N}} rows in total. It is machine-translated and verified, not hand-written. Its rows are held out by source order: if an order is in the silver set, no translation of it in any language is used for training. The DeepSeek judge helped select these rows, so read a deepseek-v4-flash score on the silver set with care.
+The **multilingual silver set** (`eval/testset_silver.jsonl`, built by `data/build_v3.py`) holds up to 40 rows per language across 19 languages, 707 rows in total. It is machine-translated and verified, not hand-written: every row passed the number check, the first judge, and a second pass by a different judge model (glm-5.3-flash or deepseek-v4-flash, whichever did not judge it first). Its rows are held out by order: any training row, in any language, whose gold order equals a silver row's gold order is removed from training, so no translation of a silver order is trained on. Orders with no items and no cues (a bare non-order or cancel) share one gold JSON across unrelated messages, so they cannot be held out this way; they are excluded from the silver set instead. The judges helped select these rows, so read a hosted judge model's score on the silver set with care.
 
 ---
 
@@ -194,18 +200,19 @@ generator (gold JSON first, then the message)
 
 **3. Number-preservation check.** A translated row is kept only if every number in it matches the source, after converting Indic digits (२, ২, ௨ and so on) to ASCII. If the source expressed a quantity in words, the row is skipped, because those numbers cannot be checked this way. A later fix that separates "do" (2) from the verb "do" ("bhej do") raised the verified v2 rows from 18,737 to 21,438. In the first v2 pass, 2,013 of 49,600 translations (4%) silently changed a quantity and were dropped. For example, "quarter kilo" became "पौने दो किलो" (1.75 kg), and a Bengali "1 dozen" became "1 hali" (4). Across the v2 and v3 localize/translate runs, **87,538 translated rows** passed this check (plus 897 from the small v1 batch).
 
-**4. Semantic fidelity judge.** Numbers can survive while a delivery cue, an item or the meaning changes. For v3, every multilingual training row must also pass a DeepSeek judge (`deepseek-v4-flash` via the Adaption Responses API). The judge is a verifier, never a labeler: it only answers whether the message asks for exactly our gold order. A row is kept only when the judge explicitly returns `faithful: true`.
+**4. Semantic fidelity judge.** Numbers can survive while a delivery cue, an item or the meaning changes. For v3, every multilingual training row must also pass an LLM judge run through the Adaption Responses API: `glm-5.3-flash` in brief-reasoning mode judged 9,291 rows and `deepseek-v4-flash` judged 2,989 (we split the work because of per-model rate limits). Training rows get one judge pass; silver test rows get a second pass from the other model. The judge is a verifier, never a labeler: it only answers whether the message asks for exactly our gold order. A row is kept only when the judge explicitly returns `faithful: true`.
 
 We calibrated the judge on 300 rows (`data/splits/judge_calibration.jsonl`): 100 good rows, 100 rows with changed numbers, and 100 planted fakes (33 with a changed cue, 27 with a dropped item and 40 with a changed quantity).
 
 | Judge setup | Planted fakes kept out | Good rows kept | Cost for 300 rows |
 |---|---|---|---|
-| One row per call | 99 / 100 | 90 / 100 | $0.0408 |
-| **Batched, 20 rows per call (used for v3)** | **100 / 100** | **98 / 100** | **$0.0144** |
+| deepseek-v4-flash, one row per call | 99 / 100 | 90 / 100 | $0.0408 |
+| **deepseek-v4-flash, batched, 20 rows per call (used for v3)** | **100 / 100** | **98 / 100** | **$0.0144** |
+| **glm-5.3-flash, batched, brief reasoning (used for v3)** | **97 / 100** | **99 / 100** | n/a |
 
 The judge does not replace the number check. In one-row-per-call mode it passed 73 of the 100 changed-number rows, so it only ever runs on rows that already passed the deterministic number check. Full numbers: [`eval/judge_calibration_summary.json`](eval/judge_calibration_summary.json).
 
-**5. Leak control.** The generator drops any message with more than 90% string similarity to either test set. Translation sources come only from generator rows, never from test sets. The silver set is held out by source order across all languages, so the same order cannot appear in training in another language.
+**5. Leak control.** The generator drops any message with more than 90% string similarity to either test set. Translation sources come only from generator rows, never from test sets. The silver set is held out by gold order across all languages, so the same order cannot appear in training in another language (see About the test sets).
 
 **Training mixes.**
 
@@ -213,7 +220,8 @@ The judge does not replace the number check. In one-row-per-call mode it passed 
 |---|---|---|
 | v1 | 5,597 | generator rows plus a first small localized batch |
 | v2 (released) | 24,500 train / 500 val | 60% generator Hinglish (by construction) + 40% Adaption-localized, number-checked rows in 10 locales |
-| v3 (pending) | ~50k ({{V3_TRAIN_ROWS}}) | up to 30,000 generator Hinglish rows + up to 20,000 judge-approved rows across 19 languages (`data/build_v3.py`) |
+| v3 (experiment) | 36,451 train / 500 val | generator Hinglish + judge-approved rows across 19 languages; a hold-out bug removed every `not_an_order` and `cancel_order` row (see [v3](#v3-19-languages)) |
+| v3.1 (experiment) | 37,748 train / 500 val | 29,601 generator Hinglish + 8,147 judge-approved rows across 19 languages; all six actions present (`data/build_v3.py`) |
 
 ---
 
@@ -251,7 +259,8 @@ We used Invent a Dataset, localize and translate, Adaptive Data (`prompt_rephras
 | v1 | Qwen3.5-2B | 5,597 | 0.9455 | LoRA r=32, 4 epochs, lr 1e-4 |
 | **v2 2B** | Qwen/Qwen3.5-2B | 24,500 | **0.9456** | LoRA r=32, alpha=64, dropout 0, 2 epochs, lr 1e-4, cosine, loss on completions only |
 | **v2 4B** | Qwen/Qwen3.5-4B | 24,500 | **0.7704** | LoRA r=64, alpha=128, dropout 0.05, 1 epoch, lr 5e-5, weight decay 0.01, cosine, loss on completions only |
-| v3 2B / 4B | Qwen3.5-2B / 4B | {{V3_TRAIN_ROWS}} | {{V3_2B_WIN_RATE}} / {{V3_4B_WIN_RATE}} | {{V3_RECIPES}} |
+| v3 2B | Qwen/Qwen3.5-2B | 36,451 | 0.9784 (1 iteration) | LoRA r=32, alpha=64, dropout 0, 2 epochs, lr 1e-4, cosine, loss on completions only |
+| v3 4B | Qwen/Qwen3.5-4B | 36,451 | 0.8634 (3 iterations) | same recipe as v3 2B |
 
 Win rate is AutoScientist's own score for a run (`best_win_rate`), computed by the platform and separate from our test sets. If, as we read it, it compares the tuned model with its base, the 4B win rate is lower because the untrained 4B is already much stronger at this task (68.3% vs. 13.9% on Test Set 1), so there is less room to win. Run ids and full hyperparameters for v2 are in [`train/runs.jsonl`](train/runs.jsonl).
 
@@ -270,7 +279,7 @@ The repos are **private until release**.
 | Dataset | [Ritesist/vyaparparse-kirana-orders](https://huggingface.co/datasets/Ritesist/vyaparparse-kirana-orders) | [ritesh2006/vyaparparse-kirana-orders](https://www.kaggle.com/datasets/ritesh2006/vyaparparse-kirana-orders) |
 | Code | [github.com/Ritesh-Root/vyaparparse](https://github.com/Ritesh-Root/vyaparparse) | |
 
-The model cards are in `release/model_2b/README.md` and `release/model_4b/README.md`. The dataset card is in `release/dataset/README.md`. The dataset release has `train` (24,500), `validation` (500), `localized_verified` (18,737), `test_set_1` (101) and `test_set_2_blind` (102), plus `order_schema.json`, `catalog.json` and `system_prompt.txt`. These are the v2 data. v3 splits: {{V3_DATASET_SPLITS}}.
+The model cards are in `release/model_2b/README.md` and `release/model_4b/README.md`. The dataset card is in `release/dataset/README.md`. The dataset release has `train` (24,500), `validation` (500), `localized_verified` (18,737), `test_set_1` (101) and `test_set_2_blind` (102), plus `order_schema.json`, `catalog.json` and `system_prompt.txt`. These are the v2 data.
 
 ### Quick start
 
@@ -372,7 +381,7 @@ uv run python data/join_localized.py data/raw/w2b_localize12.jsonl data/synth/w2
 
 ### 5. Semantic fidelity judge (v3)
 
-Build one judge input from the `*_verified.jsonl` files. For v3 we took an equal-size sample per language ({{V3_JUDGE_INPUT_ROWS}} rows in `data/synth/judge_in_v3.jsonl`); that sampling step is a one-off command, not yet a committed script. Then run:
+Build one judge input from the `*_verified.jsonl` files. For v3 we took an equal-size sample per language (24,700 rows in `data/synth/judge_in_v3.jsonl`, of which 12,280 were judged); that sampling step is a one-off command, not a committed script. Then run:
 
 ```bash
 uv run --env-file .env python data/judge_batch.py data/synth/judge_in_v3.jsonl data/synth/judged_v3.jsonl \

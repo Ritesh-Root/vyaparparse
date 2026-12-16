@@ -5,6 +5,7 @@ Writes eval/runs/hosted/<model>_t1.jsonl / _t2.jsonl + .score.json and prints a 
 """
 
 import json
+import os
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -38,6 +39,8 @@ def main():
     summary = {}
     for model in sys.argv[1:]:
         for ts, path in [("t1", ROOT / "eval/testset.jsonl"), ("t2", ROOT / "eval/testset_v2.jsonl")]:
+            if ts not in os.environ.get("SETS", "t1,t2").split(","):
+                continue
             rows = [json.loads(l) for l in open(path)]
             with ThreadPoolExecutor(8) as ex:
                 res = list(ex.map(lambda r: ask(model, r["text"]), rows))

@@ -85,32 +85,49 @@ def run(model, tok, rows, bs=16):
     return outs
 
 
-def main():
-    jobs = json.load(open(os.path.join(DATA, "jobs.json")))
+def run_job(job):
     testsets = {"t1": os.path.join(DATA, "eval/testset.jsonl"), "t2": os.path.join(DATA, "eval/testset_v2.jsonl")}
     if os.path.exists(os.path.join(DATA, "eval/testset_silver.jsonl")):
         testsets["t3"] = os.path.join(DATA, "eval/testset_silver.jsonl")  # multilingual silver (machine-translated, verified)
+    t0 = time.time()
+    tok = AutoTokenizer.from_pretrained(job["base"])
+    model = load_model(job["base"])
+    if job.get("adapter"):
+        merge_adapter(model, os.path.join(DATA, job["adapter"]))
+    model.eval()
+    for ts, path in testsets.items():
+        if ts not in job.get("sets", ["t1", "t2", "t3"]):
+            continue
+        rows = [json.loads(l) for l in open(path)]
+        outs = run(model, tok, rows, bs=job.get("bs", 8))
+        fp = os.path.join(OUT, f"{job['name']}_{ts}.jsonl")
+        with open(fp, "w") as f:
+            for o in outs:
+                f.write(json.dumps(o, ensure_ascii=False) + "\n")
+        overall, per_bucket, _ = score.report(fp)
+        json.dump({"overall": overall, "per_bucket": per_bucket}, open(fp.replace(".jsonl", ".score.json"), "w"), indent=2)
+        print(job["name"], ts, {k: overall[k] for k in ["exact_match", "item_f1", "null_accuracy", "schema_valid"]}, f"{time.time() - t0:.0f}s", flush=True)
+
+
+def main():
+    jobs = json.load(open(os.path.join(DATA, "jobs.json")))
+    if len(sys.argv) > 1:  # worker: one job per process, so GPU memory is fully released between jobs
+        run_job(jobs[int(sys.argv[1])])
+        return
+    me = globals().get("__file__") or sys.argv[0]
+    for i, job in enumerate(jobs):
+        if me and me.endswith(".py") and os.path.exists(me):
+            rc = subprocess.run([sys.executable, os.path.abspath(me), str(i)]).returncode
+            print(f"job {job['name']} exit {rc}", flush=True)
+        else:  # shortcut: in-process fallback if Kaggle runs this without a file path; may OOM after a 4B merge
+            run_job(job)
+            import gc
+            gc.collect()
+            torch.cuda.empty_cache()
     summary = {}
-    for job in jobs:
-        t0 = time.time()
-        tok = AutoTokenizer.from_pretrained(job["base"])
-        model = load_model(job["base"])
-        if job.get("adapter"):
-            merge_adapter(model, os.path.join(DATA, job["adapter"]))
-        model.eval()
-        for ts, path in testsets.items():
-            rows = [json.loads(l) for l in open(path)]
-            outs = run(model, tok, rows, bs=job.get("bs", 8))
-            fp = os.path.join(OUT, f"{job['name']}_{ts}.jsonl")
-            with open(fp, "w") as f:
-                for o in outs:
-                    f.write(json.dumps(o, ensure_ascii=False) + "\n")
-            overall, per_bucket, _ = score.report(fp)
-            json.dump({"overall": overall, "per_bucket": per_bucket}, open(fp.replace(".jsonl", ".score.json"), "w"), indent=2)
-            summary[f"{job['name']}_{ts}"] = {k: overall[k] for k in ["exact_match", "item_f1", "null_accuracy", "schema_valid"]}
-            print(job["name"], ts, summary[f"{job['name']}_{ts}"], f"{time.time() - t0:.0f}s", flush=True)
-        del model
-        torch.cuda.empty_cache()
+    for fp in sorted(glob.glob(os.path.join(OUT, "*.score.json"))):
+        o = json.load(open(fp))["overall"]
+        summary[os.path.basename(fp).removesuffix(".score.json")] = {k: o[k] for k in ["exact_match", "item_f1", "null_accuracy", "schema_valid"]}
     json.dump(summary, open(os.path.join(OUT, "summary.json"), "w"), indent=2)
     print(json.dumps(summary, indent=2))
 

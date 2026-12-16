@@ -1,9 +1,3 @@
-<!--
-Fill before submitting: {{V3_*}}, {{HOSTED_DEEPSEEK_T2_EM}}, {{VISUALIZE_SCREENSHOTS}}, {{ON_DEVICE_LATENCY}}, and the URL placeholders in Links.
-Every number below comes from docs/submission/facts.json or the files it points to. HF/Kaggle/GitHub repos and the Kaggle eval kernel are private until release.
-If v3 does not ship, delete the v3 rows and the "19 languages in v3" wording in the idea description.
--->
-
 # VyaparParse: final submission
 
 ## Idea description (form field, 60 words)
@@ -14,15 +8,15 @@ VyaparParse turns messy WhatsApp orders to Indian kirana shops, written in Hingl
 
 | What | Repo | URL |
 |---|---|---|
-| Hugging Face model, 2B | `Ritesist/VyaparParse-2B` | {{HF_2B_URL}} |
-| Hugging Face model, 4B | `Ritesist/VyaparParse-4B` | {{HF_4B_URL}} |
-| Hugging Face dataset | `Ritesist/vyaparparse-kirana-orders` | {{HF_DATASET_URL}} |
-| Kaggle model, 2B | `ritesh2006/vyaparparse-2b` | {{KAGGLE_2B_URL}} |
-| Kaggle model, 4B | `ritesh2006/vyaparparse-4b` | {{KAGGLE_4B_URL}} |
-| Kaggle dataset | `ritesh2006/vyaparparse-kirana-orders` | {{KAGGLE_DATASET_URL}} |
-| Kaggle evaluation notebook | – | {{KAGGLE_NOTEBOOK_URL}} |
+| Hugging Face model, 2B | `Ritesist/VyaparParse-2B` | https://huggingface.co/Ritesist/VyaparParse-2B |
+| Hugging Face model, 4B | `Ritesist/VyaparParse-4B` | https://huggingface.co/Ritesist/VyaparParse-4B |
+| Hugging Face dataset | `Ritesist/vyaparparse-kirana-orders` | https://huggingface.co/datasets/Ritesist/vyaparparse-kirana-orders |
+| Kaggle model, 2B | `ritesh2006/vyaparparse-2b` | https://www.kaggle.com/models/ritesh2006/vyaparparse-2b |
+| Kaggle model, 4B | `ritesh2006/vyaparparse-4b` | https://www.kaggle.com/models/ritesh2006/vyaparparse-4b |
+| Kaggle dataset | `ritesh2006/vyaparparse-kirana-orders` | https://www.kaggle.com/datasets/ritesh2006/vyaparparse-kirana-orders |
+| Kaggle evaluation notebook | – | https://www.kaggle.com/code/ritesh2006/vyaparparse-eval-run |
 | Project repository | `Ritesh-Root/vyaparparse` | https://github.com/Ritesh-Root/vyaparparse |
-| Supporting resources | deck, demo video, Visualize screenshots | {{DECK_URL}} · {{DEMO_VIDEO_URL}} · {{VISUALIZE_SCREENSHOTS}} |
+| Supporting resources | README with full results and reproduce steps; this write-up | https://github.com/Ritesh-Root/vyaparparse#readme · https://github.com/Ritesh-Root/vyaparparse/blob/master/docs/submission/WRITEUP.md |
 
 ---
 
@@ -37,14 +31,22 @@ Exact match (EM) means the whole JSON order is right: every item and quantity, p
 | **VyaparParse-2B v2** | **90.1%** | **91.2%** | 0.949 | 99.7% | 99.0% |
 | Qwen3.5-4B, untrained | 68.3% | 58.8% | 0.793 | 96.1% | 99.0% |
 | **VyaparParse-4B v2** | **98.0%** | **93.1%** | 0.975 | 100.0% | 100.0% |
-| VyaparParse-2B v3 (pending) | {{V3_2B_T1_EM}} | {{V3_2B_T2_EM}} | {{V3_2B_T2_F1}} | {{V3_2B_T2_NULL}} | {{V3_2B_T2_SCHEMA}} |
-| VyaparParse-4B v3 (pending) | {{V3_4B_T1_EM}} | {{V3_4B_T2_EM}} | {{V3_4B_T2_F1}} | {{V3_4B_T2_NULL}} | {{V3_4B_T2_SCHEMA}} |
 
 Against its own untrained base, the 2B model gains 76.2 points on Test Set 1 and 81.4 on Test Set 2. The 4B model gains 29.7 and 34.3. With about 100 cases per set, one case is about one point.
 
 Null accuracy matters in a shop. It covers every field the gold order leaves empty (a quantity, delivery, timing, payment or name) and checks that the model also left it empty. The untrained 2B fills most of these with guesses (42.6% null accuracy on Test Set 2); VyaparParse-2B gets 99.7%. For "10 rupay ka dhaniya" the right quantity is `null`: on the 7 `null_trap` cases in Test Set 2, the untrained 2B scores 0% EM and VyaparParse-2B 100%.
 
-**How the test sets were built.** Both sets are hand-written and frozen, with sha256 hashes in `eval/FROZEN.md`. Test Set 1 was frozen before any training data existed. Test Set 2 was frozen after the v1 results but before the v2 generator rules were written. The same author wrote the test sets and the generator, so we call Test Set 2 "blind examples, pre-declared categories", not an independent benchmark. Generators drop any row with more than 90% string similarity to either set. Both sets are mostly Roman-script Hinglish and English with a few Devanagari messages, so they do not measure the other Indian languages. v3 adds a machine-translated silver test set for that ({{V3_SILVER_ROWS_PER_LANGUAGE}} rows per language, held out by source order so no translation of a test order reaches training): {{V3_SILVER_EM_BY_LANGUAGE}}. Its rows are machine translations that passed the same automatic checks as the training rows, not hand-written cases, so it is a silver set, not a gold one.
+**How the test sets were built.** Both sets are hand-written and frozen, with sha256 hashes in `eval/FROZEN.md`. Test Set 1 was frozen before any training data existed. Test Set 2 was frozen after the v1 results but before the v2 generator rules were written. The same author wrote the test sets and the generator, so we call Test Set 2 "blind examples, pre-declared categories", not an independent benchmark. Generators drop any row with more than 90% string similarity to either set. Both sets are mostly Roman-script Hinglish and English with a few Devanagari messages, so they do not measure the other Indian languages. v3 adds a machine-translated silver test set for that: 707 rows, up to 40 per language across 19 languages, held out by gold order so no translation of a test order reaches training. Each silver row passed the number check and two judge passes by different models. Its rows are machine translations, not hand-written cases, so it is a silver set, not a gold one.
+
+**v3: 19 languages (experiment).** v3 adds Konkani, Maithili, Odia, Assamese, Urdu, Bhojpuri, Nepali, Sindhi and Kashmiri to v2's 10 locales. The released models are still v2.
+
+| Model | TS1 EM | TS2 EM | Silver EM (707 rows, 19 languages) |
+|---|---|---|---|
+| VyaparParse-2B v2 (released) | 90.1% | 91.2% | 78.4% |
+| VyaparParse-2B v3 | 80.2% | 82.4% | 87.3% |
+| VyaparParse-4B v3 | 85.1% | 85.3% | 94.6% |
+
+v3 raised the 2B silver score by 8.9 points but lost 9 to 10 points on the hand-written sets. Most of the loss is `not_order`, 0% for both v3 models where v2 scored 100%. Our split builder caused it: to hold silver orders out of training it removed every training row whose gold JSON matched a silver gold, and a bare non-order or cancel has the same gold for every message, so all `not_an_order` and `cancel_order` rows left the v3 training set. v3.1 fixes the builder (generic golds are never held out, golds are compared in canonical form, the build fails if an action class is missing) and trains on 37,748 rows with all six actions. The v3.1 runs are training on AutoScientist now.
 
 **Frontier reference.** Hosted frontier models are strong on this task, and we do not claim to beat them in general:
 
@@ -88,7 +90,7 @@ The task, the 44-SKU catalog, the order schema and both test sets are our own.
 1. A deterministic number-preservation check (`data/join_localized.py`). Indic digits are Unicode-normalised, and a row is kept only if every number survives and the source used no quantity words.
 2. A semantic judge, deepseek-v4-flash, used as a verifier and never as a labeler (`data/judge_batch.py`, 20 rows per call; rubric in `data/judge_rows.py`). It runs only on rows that passed gate 1, and catches a lost delivery cue or a dropped item even when the numbers survive. We calibrated it on 300 rows (`eval/judge_calibration_summary.json`): 100 good rows, 100 translations whose numbers had changed, and 100 planted fakes with a subtly wrong cue, item or quantity. The batched judge used for v3 kept out 100/100 planted fakes and kept 98/100 good rows, for $0.0144 per 300 rows. Only an explicit `faithful: true` is kept. The judge is not a substitute for gate 1: in the single-row calibration it passed 73 of the 100 rows whose numbers had changed.
 
-Across the v2 and later Adaption runs, 87,538 translated rows passed the number check; v3 keeps only those the judge also marks faithful ({{V3_JUDGE_FAITHFUL_ROWS}}). The released v2 models trained on 24,500 rows: 60% generator Hinglish and 40% localized rows in 10 locales that passed the number check. v3 trains on {{V3_TRAIN_ROWS}} rows across all 19 languages (`data/build_v3.py`).
+Across the v2 and later Adaption runs, 87,538 translated rows passed the number check; v3 sent a per-language sample of 24,700 to the judge; 12,280 were judged and 10,937 marked faithful. The released v2 models trained on 24,500 rows: 60% generator Hinglish and 40% localized rows in 10 locales that passed the number check. v3.1 trains on 37,748 rows across all 19 languages: 29,601 generator Hinglish and 8,147 judge-approved translations (`data/build_v3.py`).
 
 ## What we rejected and why
 
@@ -104,7 +106,7 @@ What we left out is part of the dataset's quality.
 
 Kirana shops take orders on WhatsApp in mixed language and script: "bhaiya dhai kilo aata, paav kilo jeera aur 10 rupay ka dhaniya bhej do, udhaar likh lena". Today the owner reads each message and types it into a ledger. VyaparParse returns an order that a billing or inventory app can validate against the schema and use: `action` (new, add, remove, update, cancel, not an order), `items` with catalog units, `unmatched`, `fulfilment`, `when` and `payment`, including *udhaar* (credit).
 
-A small owned model fits this setting. The 2B model is phone-class in size and needs no network once downloaded, so customer messages can stay on the shop's device, and there is no per-message fee. We have not yet measured latency or memory on a real phone: {{ON_DEVICE_LATENCY}}. When the message gives no quantity, delivery, timing or payment, the model leaves that field empty instead of guessing (99.7% null accuracy on Test Set 2).
+A small owned model fits this setting. The 2B model is phone-class in size and needs no network once downloaded, so customer messages can stay on the shop's device, and there is no per-message fee. We have not yet measured latency or memory on a real phone. When the message gives no quantity, delivery, timing or payment, the model leaves that field empty instead of guessing (99.7% null accuracy on Test Set 2).
 
 The model cards state the limits. The catalog is fixed at 44 SKUs; a new catalog means re-running the generator and re-training. The data is synthetic plus machine-translated and has not been validated on real shop chat logs. The hand-written test sets are mostly Hinglish and English, so accuracy in the other languages rests on the silver set. Weak spots are number words in less-common languages and long rambling messages, so quantities should be checked before charging.
 
@@ -133,7 +135,7 @@ The model cards state the limits. The catalog is fixed at 44 SKUs; a new catalog
 | v1 | Qwen3.5-2B | 5,597 | 94.6% | r 32, 4 epochs, lr 1e-4 |
 | v2 | Qwen3.5-2B | 24,500 | 94.6% | r 32, α 64, 2 epochs, lr 1e-4, cosine |
 | v2 | Qwen3.5-4B | 24,500 | 77.0% | r 64, α 128, 1 epoch, lr 5e-5, dropout 0.05 |
-| v3 | Qwen3.5-2B / 4B | {{V3_TRAIN_ROWS}} | {{V3_2B_WIN_RATE}} / {{V3_4B_WIN_RATE}} | {{V3_CONFIGS}} |
+| v3 | Qwen3.5-2B / 4B | 36,451 | 97.8% (1 iteration) / 86.3% (3 iterations) | r 32, α 64, 2 epochs, lr 1e-4, cosine |
 
 The 4B win rate is lower likely because its untrained base is already much stronger (68.3% vs 13.9% EM on Test Set 1).
 
@@ -142,8 +144,8 @@ The 4B win rate is lower likely because its untrained base is already much stron
 ## 5. Open release quality
 
 - **Models** on Hugging Face and Kaggle: merged weights, Apache-2.0. The cards (`release/model_2b/README.md`, `release/model_4b/README.md`) carry results, per-category tables, usage code, the training recipe and limitations. `vyaparparse_prompt.py` ships with each model, so the frozen prompt is reproducible.
-- **Dataset**, CC-BY-4.0 (`release/dataset/README.md`): `train` 24,500, `validation` 500, `localized_verified` 18,737, `test_set_1` 101, `test_set_2_blind` 102, plus `order_schema.json`, `catalog.json` and `system_prompt.txt`. v3 splits: {{V3_DATASET_SPLITS}}.
-- **Reproducibility:** pinned environment (`uv.lock`), seeded generator, deterministic scorer, a Kaggle eval kernel (`cloud/kaggle_eval.py`), and AutoScientist run IDs for v2 (`train/runs.jsonl`). The model cards and dataset card describe v2; they need regenerating if v3 is released.
+- **Dataset**, CC-BY-4.0 (`release/dataset/README.md`): `train` 24,500, `validation` 500, `localized_verified` 18,737, `test_set_1` 101, `test_set_2_blind` 102, plus `order_schema.json`, `catalog.json` and `system_prompt.txt`.
+- **Reproducibility:** pinned environment (`uv.lock`), seeded generator, deterministic scorer, a Kaggle eval kernel (`cloud/kaggle_eval.py`), and AutoScientist run IDs for v2 (`train/runs.jsonl`). The model cards and dataset card describe the released v2 models.
 
 ```bash
 shasum -a 256 eval/testset*.jsonl                       # in the GitHub repo; must match eval/FROZEN.md (the HF test splits are reformatted copies)
